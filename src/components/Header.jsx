@@ -20,9 +20,8 @@ import {
   Tv,
   Home as HomeIcon,
   Info,
-  ArrowUpRight,
+  ArrowRight,
 } from "lucide-react";
-
 import { Link, useLocation } from "react-router-dom";
 
 const services = [
@@ -74,10 +73,7 @@ const Header = () => {
   const searchRef = useRef(null);
 
   const allDriverItems = services.flatMap((group) =>
-    group.items.map((item) => ({
-      ...item,
-      group: group.subtitle,
-    }))
+    group.items.map((item) => ({ ...item, group: group.subtitle }))
   );
 
   const filteredDrivers = allDriverItems.filter((item) =>
@@ -110,22 +106,102 @@ const Header = () => {
   }, [location]);
 
   return (
-    <header className="w-full bg-white border-t-[2px] border-[#0b2b4c] border-b border-[#eeeeee] font-['Poppins'] relative z-50">
-      <div className="max-w-[1700px] mx-auto px-5 lg:px-10">
-        <div className="h-[88px] flex items-center justify-between gap-10">
-
+    <header className="relative z-50 w-full border-b border-[#e9ecf3] bg-white font-['Poppins'] shadow-[0_12px_35px_rgba(15,23,42,0.06)]">
+      <div className="mx-auto max-w-[1600px] px-5 lg:px-8">
+        <div className="flex h-[94px] items-center justify-between gap-8">
+          
           {/* Logo */}
-          <Link to="/" className="flex items-center shrink-0">
+          <Link to="/" className="flex shrink-0 items-center">
             <img
               src="/logo-rok.avif"
-              alt="Learn Basics Hub"
-              className="h-12 md:h-14 w-auto object-contain"
+              alt="Nexevonix"
+              className="h-10 w-auto object-contain md:h-15"
             />
           </Link>
 
+          {/* Category Button */}
+          <div className="relative hidden lg:block" ref={categoryRef}>
+            
+
+            <div
+              className={`absolute left-0 top-full mt-8 w-[900px] overflow-hidden rounded-[14px] border border-[#eceff5] bg-white shadow-[0_25px_70px_rgba(15,23,42,0.12)] transition-all duration-300 ${
+                isCategoryOpen
+                  ? "visible translate-y-0 opacity-100"
+                  : "invisible translate-y-4 opacity-0"
+              }`}
+            >
+              <div className="grid grid-cols-4 gap-6 p-7">
+                {services.map((service, idx) => (
+                  <div key={idx}>
+                    <h4 className="mb-4 text-[12px] font-bold uppercase tracking-wide text-blue-700">
+                      {service.subtitle}
+                    </h4>
+
+                    <div className="space-y-2">
+                      {service.items.map((item) => {
+                        const Icon = item.icon;
+                        return (
+                          <Link
+                            key={item.path}
+                            to={item.path}
+                            className="flex items-center gap-3 rounded-xl p-2 transition hover:bg-[#f3f6fb]"
+                          >
+                            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eaf1ff] text-blue-700">
+                              <Icon size={16} />
+                            </span>
+                            <span>
+                              <span className="block text-[13px] font-semibold text-[#111827]">
+                                {item.name}
+                              </span>
+                              <span className="block text-[11px] text-[#7b8794]">
+                                {item.desc}
+                              </span>
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Nav */}
+          <nav className="hidden flex-1 items-center justify-end gap-10 xl:flex">
+            {navLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                className={`flex items-center gap-1 text-[15px] font-medium transition ${
+                  location.pathname === link.path
+                    ? "text-blue-700"
+                    : "text-[#10163A] hover:text-blue-700"
+                }`}
+              >
+                {link.name}
+              </Link>
+            ))}
+
+            <button
+              onClick={() => setIsCategoryOpen(!isCategoryOpen)}
+              className="flex items-center gap-1 text-[15px] font-medium text-[#10163A] transition hover:text-blue-700"
+            >
+              Drivers
+              <ChevronDown size={14} />
+            </button>
+          </nav>
+
           {/* Search */}
-          <div className="hidden md:block flex-1 max-w-[460px] relative" ref={searchRef}>
-            <div className="h-[60px] bg-[#f4f4f4] rounded-[5px] flex items-center px-5">
+          <div
+            className="relative hidden w-[280px] shrink-0 md:block"
+            ref={searchRef}
+          >
+            <div className="flex h-[48px] items-center rounded-[4px] bg-[#eef0f5]">
+              <div className="flex h-full w-[54px] items-center justify-center">
+                <Search size={21} className="text-[#10163A]" />
+              </div>
+
               <input
                 type="text"
                 placeholder="Search driver topics..."
@@ -135,44 +211,43 @@ const Header = () => {
                   setIsSearchOpen(true);
                 }}
                 onFocus={() => setIsSearchOpen(true)}
-                className="w-full bg-transparent outline-none text-[15px] text-[#333] placeholder:text-[#777]"
+                className="h-full w-full bg-transparent pr-4 text-[13px] text-[#10163A] outline-none placeholder:text-[#8b93a7]"
               />
-              <Search size={26} className="text-[#0074d9]" />
             </div>
 
             <div
-              className={`absolute top-full left-0 mt-3 w-full bg-white border border-[#eeeeee] rounded-[16px] shadow-[0_18px_50px_rgba(0,0,0,0.12)] overflow-hidden transition-all duration-300 ${
+              className={`absolute right-0 top-full mt-3 w-full overflow-hidden rounded-xl border border-[#eceff5] bg-white shadow-[0_20px_50px_rgba(15,23,42,0.12)] transition-all duration-300 ${
                 isSearchOpen
-                  ? "opacity-100 visible translate-y-0"
-                  : "opacity-0 invisible translate-y-3"
+                  ? "visible translate-y-0 opacity-100"
+                  : "invisible translate-y-3 opacity-0"
               }`}
             >
-              <div className="max-h-[360px] overflow-y-auto p-3">
+              <div className="max-h-[330px] overflow-y-auto p-2">
                 {filteredDrivers.length > 0 ? (
-                  filteredDrivers.map((item, index) => {
+                  filteredDrivers.map((item) => {
                     const Icon = item.icon;
                     return (
                       <Link
-                        key={index}
+                        key={item.path}
                         to={item.path}
-                        className="flex items-center gap-3 p-3 rounded-xl hover:bg-[#f4f9ff] transition"
+                        className="flex items-center gap-3 rounded-lg p-3 transition hover:bg-[#f3f6fb]"
                       >
-                        <span className="w-10 h-10 rounded-full bg-[#eaf4ff] text-[#0074d9] flex items-center justify-center">
-                          <Icon size={17} />
+                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eaf1ff] text-blue-700">
+                          <Icon size={15} />
                         </span>
                         <span>
-                          <span className="block text-[14px] font-semibold text-[#1f2937]">
+                          <span className="block text-[13px] font-semibold text-[#111827]">
                             {item.name}
                           </span>
-                          <span className="block text-[12px] text-[#7b8794]">
-                            {item.group} · {item.desc}
+                          <span className="block text-[11px] text-[#7b8794]">
+                            {item.group}
                           </span>
                         </span>
                       </Link>
                     );
                   })
                 ) : (
-                  <p className="p-4 text-[14px] text-[#777]">
+                  <p className="p-4 text-[13px] text-[#777]">
                     No driver topic found.
                   </p>
                 )}
@@ -180,120 +255,48 @@ const Header = () => {
             </div>
           </div>
 
-          <div className="hidden xl:flex items-center gap-6">
-            {/* Desktop Nav */}
-            <nav className="flex items-center gap-6">
-              {navLinks.map((link) => {
-                const Icon = link.icon;
-                return (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    className={`flex items-center gap-2 text-[15px] font-medium transition ${
-                      location.pathname === link.path
-                        ? "text-[#0074d9]"
-                        : "text-[#1f2937] hover:text-[#0074d9]"
-                    }`}
-                  >
-                    <Icon size={20} />
-                    {link.name}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            {/* Category */}
-            <div className="relative" ref={categoryRef}>
-              <button
-                onClick={() => setIsCategoryOpen(!isCategoryOpen)}
-                className="flex items-center gap-2 text-[#0b2447] text-[16px] font-medium hover:text-[#0074d9] transition"
-              >
-                <Grid3X3 size={22} strokeWidth={2.4} />
-                Drivers
-              </button>
-
-              <div
-                className={`absolute top-full right-0 mt-7 w-[900px] bg-white rounded-[18px] border border-[#ececec] shadow-[0_18px_60px_rgba(0,0,0,0.12)] transition-all duration-300 overflow-hidden ${
-                  isCategoryOpen
-                    ? "opacity-100 visible translate-y-0"
-                    : "opacity-0 invisible translate-y-4"
-                }`}
-              >
-                <div className="grid grid-cols-4 gap-7 p-8">
-                  {services.map((service, idx) => (
-                    <div key={idx}>
-                      <h4 className="text-[12px] font-bold uppercase tracking-wide text-[#0074d9] mb-4">
-                        {service.subtitle}
-                      </h4>
-
-                      <div className="space-y-3">
-                        {service.items.map((item, itemIdx) => {
-                          const Icon = item.icon;
-                          return (
-                            <Link
-                              key={itemIdx}
-                              to={item.path}
-                              className="flex items-center gap-3 rounded-xl p-2 hover:bg-[#f4f9ff] transition"
-                            >
-                              <span className="w-9 h-9 rounded-full bg-[#eaf4ff] text-[#0074d9] flex items-center justify-center">
-                                <Icon size={16} />
-                              </span>
-                              <span>
-                                <span className="block text-[14px] font-semibold text-[#1f2937]">
-                                  {item.name}
-                                </span>
-                                <span className="block text-[11px] text-[#7b8794]">
-                                  {item.desc}
-                                </span>
-                              </span>
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* CTA */}
-            <Link
-              to="/ask"
-              className="inline-flex items-center gap-3 h-[54px] px-6 rounded-full bg-[#1565C0] text-white text-[15px] font-bold shadow-md hover:bg-[#0d4fa0] transition"
-            >
-              Learn More
-              <span className="w-8 h-8 rounded-full bg-white text-[#1565C0] flex items-center justify-center">
-                <ArrowUpRight size={18} />
-              </span>
-            </Link>          </div>
+          {/* CTA */}
+          <Link
+            to="/ask"
+            className="hidden h-[50px] shrink-0 items-center rounded-[4px] bg-blue-700 px-7 text-[15px] font-semibold text-white transition hover:bg-blue-800 lg:flex"
+          >
+            Learn More
+            <ArrowRight size={18} />
+          </Link>
 
           {/* Mobile Toggle */}
+          <button
+            onClick={() => setIsMenuOpen(true)}
+            className="flex h-11 w-11 items-center justify-center rounded-md bg-[#eef0f5] text-[#10163A] xl:hidden"
+          >
+            <Menu size={24} />
+          </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
       <div
-        className={`xl:hidden fixed inset-0 bg-white z-[80] transition-all duration-500 ${
+        className={`fixed inset-0 z-[90] bg-white transition-all duration-500 xl:hidden ${
           isMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <div className="h-[82px] px-6 flex items-center justify-between border-b border-[#eeeeee]">
+        <div className="flex h-[84px] items-center justify-between border-b border-[#eeeeee] px-6">
           <img src="/logo-rok.avif" alt="Logo" className="h-11 w-auto" />
           <button onClick={() => setIsMenuOpen(false)}>
             <X size={28} />
           </button>
         </div>
 
-        <div className="p-6 overflow-y-auto h-[calc(100vh-82px)]">
-          <div className="mb-7 h-[54px] bg-[#f4f4f4] rounded-[6px] flex items-center px-4">
+        <div className="h-[calc(100vh-84px)] overflow-y-auto p-6">
+          <div className="mb-7 flex h-[52px] items-center rounded-[5px] bg-[#eef0f5] px-4">
+            <Search size={20} className="mr-3 text-blue-700" />
             <input
               type="text"
               placeholder="Search driver topics..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-transparent outline-none text-[14px]"
+              className="w-full bg-transparent text-[14px] outline-none"
             />
-            <Search size={22} className="text-[#0074d9]" />
           </div>
 
           <div className="space-y-5">
@@ -301,22 +304,22 @@ const Header = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className="block text-[20px] font-semibold text-[#1f2937]"
+                className="block text-[20px] font-semibold text-[#10163A]"
               >
                 {link.name}
               </Link>
             ))}
           </div>
 
-          <div className="mt-8 pt-7 border-t border-[#eeeeee]">
-            <p className="text-[12px] uppercase tracking-[2px] font-bold text-[#0074d9] mb-5">
+          <div className="mt-8 border-t border-[#eeeeee] pt-7">
+            <p className="mb-5 text-[12px] font-bold uppercase tracking-[2px] text-blue-700">
               Driver Categories
             </p>
 
             <div className="space-y-6">
-              {services.map((service, idx) => (
-                <div key={idx}>
-                  <h4 className="text-[15px] font-semibold mb-3 text-[#111827]">
+              {services.map((service) => (
+                <div key={service.subtitle}>
+                  <h4 className="mb-3 text-[15px] font-semibold text-[#111827]">
                     {service.subtitle}
                   </h4>
 
@@ -325,7 +328,7 @@ const Header = () => {
                       <Link
                         key={item.path}
                         to={item.path}
-                        className="text-[13px] text-[#5f6b7a] bg-[#f7f9fc] rounded-lg px-3 py-3"
+                        className="rounded-lg bg-[#f3f6fb] px-3 py-3 text-[13px] text-[#5f6b7a]"
                       >
                         {item.name}
                       </Link>
@@ -338,12 +341,9 @@ const Header = () => {
 
           <Link
             to="/ask"
-            className="mt-8 w-full h-[56px] rounded-full bg-[#1565C0] text-white flex items-center justify-center gap-3 text-[16px] font-bold shadow-lg"
+            className="mt-8 flex h-[54px] w-full items-center justify-center rounded-[4px] bg-blue-700 text-[15px] font-semibold text-white"
           >
             Learn More
-            <span className="w-9 h-9 rounded-full bg-white text-[#1565C0] flex items-center justify-center">
-              <ArrowUpRight size={20} />
-            </span>
           </Link>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import React from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { Plus, Minus } from "lucide-react";
 
 const FAQSection = () => {
   const [openIndex, setOpenIndex] = React.useState(0);
@@ -22,83 +22,58 @@ const FAQSection = () => {
       text: "Yes. Drivers can affect display quality, sound output, internet connection, printer response, device detection, and overall system stability.",
     },
     {
-      title: "Is My Noventra only for learning?",
-      text: "Yes. My Noventra shares educational driver information in simple language for users who want to understand driver basics.",
+      title: "Is Nexevonix only for learning?",
+      text: "Yes. Nexevonix shares educational driver information in simple language for users who want to understand driver basics.",
     },
   ];
 
   return (
-    <section className="w-full bg-white overflow-hidden font-['Poppins'] py-24 px-6">
-      <div className="max-w-[1450px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
-        {/* LEFT CONTENT */}
-        <div className="max-w-[620px] lg:sticky lg:top-28">
-          <span className="inline-block text-[#1565C0] text-[16px] font-bold mb-5 relative">
-            FAQ
-            <span className="absolute left-0 right-0 -bottom-2 h-[5px] bg-[#cfe5ff] rounded-full" />
-          </span>
+    <section className="relative w-full overflow-hidden bg-white px-6 py-24 font-['Poppins']">
+      <div className="absolute left-1/2 top-[28%] h-[560px] w-[760px] -translate-x-1/2 rounded-[45%] bg-pink-100/50 blur-2xl" />
 
-          <h2 className="text-[38px] md:text-[40px] leading-[1.12] text-[#07152f] mb-6">
-            Common Questions About{" "}
-            <span className="text-[#1565C0]">Software Drivers</span>
+      <div className="relative z-10 mx-auto max-w-[1200px]">
+        <div className="mb-14 text-center">
+          <h2 className="text-[38px]  leading-tight text-[#10163A] md:text-[46px]">
+            Common Driver Questions
           </h2>
-
-          <p className="text-[#526477] text-[17px] leading-8 mb-8">
-            Find simple answers about driver basics, how drivers work, and why
-            they matter for everyday computer hardware.
+          <p className="mx-auto mt-4 max-w-[620px] text-[16px] leading-7 text-[#5f6b7a]">
+            Simple answers about software drivers, how they work, and why they
+            matter for everyday computer use.
           </p>
-
-          <div className="bg-[#f3f8ff] border border-[#dcecff] rounded-[22px] p-7 flex gap-5">
-            <div className="w-[58px] h-[58px] rounded-full bg-[#1565C0] text-white flex items-center justify-center shrink-0">
-              <HelpCircle size={28} />
-            </div>
-
-            <div>
-              <h3 className="text-[#07152f] text-[21px] font-bold mb-2">
-                Easy Driver Learning
-              </h3>
-              <p className="text-[#5d6b7c] text-[15px] leading-7">
-                This section is made for education only, with clear explanations
-                and no confusing technical wording.
-              </p>
-            </div>
-          </div>
         </div>
 
-        {/* RIGHT FAQ */}
-        <div className="space-y-5">
+        <div className="mx-auto max-w-[980px] space-y-3">
           {faqs.map((item, index) => {
             const isOpen = openIndex === index;
 
             return (
               <div
                 key={index}
-                className="bg-white border border-[#dcecff] rounded-[20px] shadow-[0_6px_18px_rgba(21,101,192,0.05)] overflow-hidden"
+                className={`overflow-hidden rounded-[6px] bg-white shadow-[0_18px_45px_rgba(15,23,42,0.08)] transition ${
+                  isOpen ? "border-l-[4px] border-blue-700" : ""
+                }`}
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="w-full text-left px-6 md:px-7 py-6 flex items-center justify-between gap-5"
+                  className="flex w-full items-center justify-between gap-6 px-6 py-6 text-left md:px-10"
                 >
-                  <div className="flex items-center gap-5">
-                    <span className="w-[44px] h-[44px] rounded-full bg-[#eaf4ff] text-[#1565C0] flex items-center justify-center text-[15px] font-bold shrink-0">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-
-                    <h3 className="text-[#07152f] text-[19px] md:text-[21px] font-bold leading-snug">
+                  <div>
+                    <p className="mb-2 text-[14px] text-[#6b7280]">
+                      Question {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="text-[20px]  leading-snug text-[#10163A] md:text-[23px]">
                       {item.title}
                     </h3>
                   </div>
 
-                  <ChevronDown
-                    size={24}
-                    className={`text-[#1565C0] shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
-                  />
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f3f6fb] text-blue-700">
+                    {isOpen ? <Minus size={21} /> : <Plus size={21} />}
+                  </span>
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 md:px-7 pb-6 md:pl-[91px]">
-                    <p className="text-[#5d6b7c] text-[15px] leading-7">
+                  <div className="px-6 pb-6 md:px-10">
+                    <p className="max-w-[760px] text-[15px] leading-7 text-[#5d6b7c]">
                       {item.text}
                     </p>
                   </div>

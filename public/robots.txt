@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mynoventra.co/sitemap.xml
+Sitemap: https://nexevonix.com/sitemap.xml
 
 

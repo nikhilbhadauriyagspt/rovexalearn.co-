@@ -26,11 +26,11 @@ const CookieConsent = () => {
     <div className="fixed bottom-0 left-0 right-0 z-[100] bg-white border-t border-[#eeeeee] shadow-[0_-10px_40px_rgba(0,0,0,0.08)] animate-in fade-in slide-in-from-bottom-full duration-700">
       <div className="max-w-[1700px] mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-          <div className="hidden sm:flex w-10 h-10 rounded-full bg-[#f4f9ff] text-[#0074d9] items-center justify-center shrink-0">
+          <div className="hidden sm:flex w-10 h-10 rounded-full bg-[#f4f9ff] text-[#0f23d8] items-center justify-center shrink-0">
             <Cookie size={20} />
           </div>
           <p className="text-[14px] text-[#526477] leading-relaxed max-w-[900px]">
-            We use cookies to enhance your experience and analyze our traffic. By clicking "Accept All", you consent to our use of cookies. Learn more in our <Link to="/cookie-policy" className="text-[#0074d9] font-medium hover:underline">Cookie Policy</Link>.
+            We use cookies to enhance your experience and analyze our traffic. By clicking "Accept All", you consent to our use of cookies. Learn more in our <Link to="/cookie-policy" className="text-[#0f23d8] font-medium hover:underline">Cookie Policy</Link>.
           </p>
         </div>
 
@@ -43,7 +43,7 @@ const CookieConsent = () => {
           </button>
           <button
             onClick={handleAccept}
-            className="px-8 py-2.5 bg-[#0074d9] text-white rounded-full text-[14px] font-bold hover:bg-[#005bb5] transition-all shadow-md active:scale-95"
+            className="px-8 py-2.5 bg-[#0f23d8] text-white rounded-full text-[14px] font-bold hover:bg-[#005bb5] transition-all shadow-md active:scale-95"
           >
             Accept All
           </button>

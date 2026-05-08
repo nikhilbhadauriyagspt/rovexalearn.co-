@@ -20,7 +20,7 @@ const Disclaimer = () => {
           <section className="space-y-6">
             <h2 className="text-2xl font-semibold text-zinc-800">General Disclaimer</h2>
             <p>
-              The information provided by <strong>My Noventra</strong> ("we," "us," or "our") on <a href="http://mynoventra.co" className="text-[#0074d9] font-semibold hover:underline">http://mynoventra.co</a> (the "Site") is for general informational purposes only. All information on the Site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability or completeness of any information on the Site.
+              The information provided by <strong>Nexevonix</strong> ("we," "us," or "our") on <a href="http://nexevonix.com" className="text-[#0074d9] font-semibold hover:underline">http://nexevonix.com</a> (the "Site") is for general informational purposes only. All information on the Site is provided in good faith, however we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability or completeness of any information on the Site.
             </p>
           </section>
 
@@ -44,10 +44,10 @@ const Disclaimer = () => {
               If you require any more information or have any questions about our site's disclaimer, please feel free to Learn More by email at:
             </p>
             <p className="text-2xl font-semibold mb-8">
-              <a href="mailto:info@mynoventra.co" className="text-white hover:text-blue-400 transition-colors underline">info@mynoventra.co</a>
+              <a href="mailto:info@nexevonix.com" className="text-white hover:text-blue-400 transition-colors underline">info@nexevonix.com</a>
             </p>
             <p className="text-zinc-500 text-[10px] font-medium uppercase tracking-[0.2em]">
-              My Noventra &bull; Information Compliance Team
+              Nexevonix &bull; Information Compliance Team
             </p>
           </section>
         </div>

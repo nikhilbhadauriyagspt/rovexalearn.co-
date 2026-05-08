@@ -1,83 +1,70 @@
 import React from "react";
-import { Monitor, Wifi, Printer, Volume2, Usb, HardDrive } from "lucide-react";
+import { MonitorCog, Wifi, Printer, Volume2 } from "lucide-react";
 
 const CategoryOverview = () => {
   const items = [
     {
-      icon: <Monitor size={32} />,
-      title: "Display & Graphics",
-      text: "Learn how graphics drivers help your screen show clear visuals, correct resolution, and smooth movement.",
+      icon: <MonitorCog size={36} />,
+      title: "Graphics Driver Basics",
+      text: "Learn why display drivers matter for screen resolution, smooth visuals, brightness control, and everyday computer viewing.",
     },
     {
-      icon: <Wifi size={32} />,
-      title: "WiFi & Network",
-      text: "Understand how network drivers help your computer connect with WiFi, routers, and internet devices.",
+      icon: <Wifi size={36} />,
+      title: "WiFi & Network Drivers",
+      text: "Understand how network drivers help your laptop or desktop connect with WiFi, routers, Bluetooth, and internet devices.",
     },
     {
-      icon: <Printer size={32} />,
-      title: "Printer Connection",
-      text: "Explore how printer drivers help your system recognize printers and send print commands properly.",
+      icon: <Printer size={36} />,
+      title: "Printer Driver Learning",
+      text: "Explore how printer drivers allow your computer to recognize printers and send print commands in the right way.",
     },
     {
-      icon: <Volume2 size={32} />,
-      title: "Audio & Sound",
-      text: "Know how audio drivers support speakers, headphones, microphones, and everyday sound output.",
-    },
-    {
-      icon: <Usb size={32} />,
-      title: "USB & Bluetooth",
-      text: "Learn how connection drivers help wired and wireless devices communicate with your computer.",
-    },
-    {
-      icon: <HardDrive size={32} />,
-      title: "Storage Drivers",
-      text: "Understand how storage drivers support SSDs, hard drives, and smooth access to system files.",
+      icon: <Volume2 size={36} />,
+      title: "Audio Driver Guides",
+      text: "Read simple notes about sound drivers for speakers, headphones, microphones, volume controls, and daily audio use.",
     },
   ];
 
   return (
     <section
       id="category"
-      className="w-full bg-white font-['Poppins'] overflow-hidden py-20 px-6"
+      className="w-full bg-white px-6 py-20 font-['Poppins'] overflow-hidden"
     >
-      <div className="max-w-[1450px] mx-auto">
+      <div className="mx-auto max-w-[1450px]">
+        
         {/* Heading */}
-        <div className="text-center mb-12">
-          <span className="inline-block text-[#1565C0] text-[15px] font-bold mb-4">
-            Driver Learning Topics
-          </span>
-
-          <h2 className="text-[34px] md:text-[40px]  leading-[1.15] text-[#07152f]">
-            Explore Important{" "}
-            <span className="text-[#1565C0]">Driver Categories</span>
+        <div className="mb-14 text-center">
+          <h2 className="text-[34px] leading-[1.2] text-[#07152f] md:text-[42px] ">
+            Learn Software Drivers{" "}
+            <span className="relative inline-block">
+              the Simple Way
+            </span>
           </h2>
 
-          <p className="max-w-[650px] mx-auto mt-5 text-[#536477] text-[16px] leading-7">
-            Simple learning sections to understand common software driver topics
-            without confusing technical words.
+          <p className="mx-auto mt-4 max-w-[680px] text-[16px] leading-7 text-[#5f6b7a]">
+            Clear, beginner-friendly topics that explain how common computer
+            drivers work without making things feel technical or confusing.
           </p>
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-4">
           {items.map((item, index) => (
             <div
               key={index}
-              className="bg-white min-h-[165px] rounded-[18px] p-6 border border-[#e3eefb] shadow-[0_6px_18px_rgba(21,101,192,0.06)] flex gap-5"
+              className="group min-h-[292px] rounded-[8px] bg-blue-600 px-8 py-9 text-white shadow-[0_28px_55px_rgba(37,99,235,0.22)] transition-all duration-300 hover:-translate-y-2 hover:bg-blue-700"
             >
-              <div className="w-[66px] h-[66px] rounded-[16px] bg-[#eaf4ff] text-[#1565C0] flex items-center justify-center shrink-0">
+              <div className="mb-12 text-white">
                 {item.icon}
               </div>
 
-              <div>
-                <h3 className="text-[#07152f] text-[20px] font-bold mb-3">
-                  {item.title}
-                </h3>
+              <h3 className="mb-5 text-[22px]  leading-[1.25]">
+                {item.title}
+              </h3>
 
-                <p className="text-[#5d6b7c] text-[15px] leading-7">
-                  {item.text}
-                </p>
-              </div>
+              <p className="text-[15px] leading-7 text-white/85">
+                {item.text}
+              </p>
             </div>
           ))}
         </div>

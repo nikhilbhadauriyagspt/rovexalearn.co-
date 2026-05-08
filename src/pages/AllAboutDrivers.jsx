@@ -22,6 +22,8 @@ import {
   MemoryStick,
   Calendar,
   Clock,
+  ArrowRight,
+  Check,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import AboutSection from '../components/drivers/AboutSection';
@@ -194,108 +196,126 @@ const AllAboutDrivers = () => {
       <AboutSection />
 
       {/* Why Drivers Matter */}
-      <section className="w-full bg-[#f3f8ff] overflow-hidden font-['Poppins'] py-24 px-6">
-        <div className="max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <section className="w-full overflow-hidden bg-white px-6 py-24 font-['Poppins']">
+        <div className="mx-auto grid max-w-[1450px] grid-cols-1 items-center gap-16 lg:grid-cols-2">
 
-          {/* LEFT IMAGE */}
-          <div className="relative min-h-[620px] flex items-end justify-center">
-            <div className="absolute w-[520px] h-[520px] bg-[#1565C0] rounded-[42%_58%_55%_45%/45%_50%_65%_55%]" />
-
-            <img
-              src="/why-driver-man.avif"
-              alt="Learning why software drivers matter"
-              className="relative z-10 h-[870px] w-auto object-contain object-bottom"
-            />
+          {/* Left Image */}
+          <div className="relative mx-auto min-h-[560px] w-full max-w-[620px]">
 
 
+            <div className="absolute left-[12%] top-0 h-[430px] w-[380px] overflow-hidden rounded-md shadow-[0_20px_50px_rgba(15,23,42,0.12)]">
+              <img
+                src="/why-driver-man.avif"
+                alt="Learning why software drivers matter"
+                className="h-full w-full object-cover"
+              />
+            </div>
+
+            <div className="absolute bottom-[25px] left-[2%] z-20 w-[300px] rounded-md bg-blue-700 p-8 text-white shadow-[0_25px_55px_rgba(37,99,235,0.28)]">
+              <span className="mb-5 inline-block rounded-full bg-white/20 px-5 py-2 text-[13px]">
+                Driver Basics
+              </span>
+
+              <h3 className="mb-4 text-[34px] font-bold leading-[1.15]">
+                Learn Before You Update
+              </h3>
+
+              <p className="text-[15px] leading-7 text-white/85">
+                Understand what drivers do before changing device settings.
+              </p>
+            </div>
           </div>
 
-          {/* RIGHT CONTENT */}
-          <div className="max-w-[680px]">
-            <span className="inline-block text-[#1565C0] text-[16px] font-bold mb-5 relative">
-              Why Drivers Matter
-              <span className="absolute left-0 right-0 -bottom-2 h-[5px] bg-[#cfe5ff] rounded-full" />
-            </span>
-
-            <h2 className="text-[42px] md:text-[40px]  leading-[1.12] text-[#07152f] mb-7">
-              Drivers Help Your Computer{" "}
-              <span className="text-[#1565C0]">Work With Hardware</span>
+          {/* Right Content */}
+          <div className="max-w-[600px]">
+            <h2 className="mb-5 text-[38px]  leading-[1.14] tracking-[-1px] text-[#10163A] md:text-[45px]">
+              Drivers Help Your <br />
+              Computer Work With <br />
+              Hardware.
             </h2>
 
-            <p className="text-[#4f5f73] text-[17px] leading-8 mb-9">
-              Software drivers act like a bridge between your computer and its
-              hardware. They help the system understand devices such as the screen,
-              speakers, printer, WiFi adapter, USB ports, storage drives, and more.
+            <p className="mb-8 text-[16px] leading-8 text-[#5b6474]">
+              Software drivers help your operating system understand connected
+              hardware. They make it easier for your computer to work with the
+              screen, speakers, printer, WiFi adapter, USB devices, storage, and
+              other important parts.
             </p>
 
-            <div className="space-y-5">
+            <div className="mb-10 space-y-4">
               {[
-                {
-                  title: "Better System Communication",
-                  text: "Drivers help your operating system send the right instructions to connected hardware.",
-                },
-                {
-                  title: "Clear Device Understanding",
-                  text: "They allow your computer to recognize different parts and use them in the correct way.",
-                },
-                {
-                  title: "Smooth Everyday Use",
-                  text: "Display, sound, internet, printing, and USB functions often depend on proper driver behavior.",
-                },
+                "Learn how drivers connect hardware and your operating system.",
+                "Understand common driver topics without confusing technical words.",
+                "Explore display, sound, network, printer, USB, and storage basics.",
               ].map((item, index) => (
-                <div
-                  key={index}
-                  className="bg-white rounded-[18px] border border-[#dcecff] p-6 shadow-[0_8px_24px_rgba(21,101,192,0.06)]"
-                >
-                  <h3 className="text-[#07152f] text-[20px] font-bold mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-[#5d6b7c] text-[15px] leading-7">
-                    {item.text}
+                <div key={index} className="flex items-start gap-3">
+                  <Check size={19} className="mt-1 shrink-0 text-green-600" />
+                  <p className="text-[16px] font-medium leading-7 text-[#10163A]">
+                    {item}
                   </p>
                 </div>
               ))}
             </div>
-          </div>
 
+            <a
+              href="/about"
+              className="inline-flex items-center justify-center gap-3 rounded-xl bg-blue-700 px-7 py-4 text-[15px] font-semibold text-white shadow-[0_18px_35px_rgba(29,78,216,0.28)] transition-all hover:-translate-y-1 hover:bg-blue-800"
+            >
+              Learn More
+              <ArrowRight size={18} />
+            </a>
+          </div>
         </div>
       </section>
 
       {/* Driver Categories */}
       <section
         id="category"
-        className="relative py-20 bg-white overflow-hidden font-['Poppins']"
+        className="relative overflow-hidden bg-[#f3f6fb] px-6 py-20 font-['Poppins']"
       >
-        <div className="relative z-10 max-w-[1500px] mx-auto px-6">
-          {/* Heading */}
-          <div className="mb-12">
-            <h2 className="text-[34px] md:text-[40px]  text-[#222] leading-tight">
-              Our Popular Drivers
+        <div className="relative z-10 mx-auto max-w-[1500px]">
+          <div className="mb-10">
+            <h2 className="text-[34px]  leading-tight text-[#10163A] md:text-[42px]">
+              Explore Driver Learning Topics
             </h2>
-            <div className="mt-2 ml-[95px] w-[90px] h-[4px] bg-[#1565C0] rounded-full rotate-[-4deg]" />
+            <p className="mt-3 max-w-[650px] text-[16px] leading-7 text-[#5f6b7a]">
+              Simple educational topics to understand common software drivers in a
+              clean and easy way.
+            </p>
           </div>
 
-          {/* All Driver Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-7">
+          {/* 12 Cards: 6 + 6 on large screens */}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
             {driverTypes
               .flatMap((group) => group.items)
+              .slice(0, 12)
               .map((item, index) => (
                 <Link
                   key={index}
                   to={getLinkPath(item.title)}
-                  className="bg-[#f3f6fb] rounded-[6px] min-h-[82px] px-7 py-5 flex items-center gap-5 border border-[#edf1f7]"
+                  className="group overflow-hidden rounded-[8px] bg-white shadow-[0_10px_28px_rgba(15,23,42,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(15,23,42,0.11)]"
                 >
-                  <div className="w-[58px] h-[58px] rounded-full bg-white border border-[#dce9f8] flex items-center justify-center shrink-0 overflow-hidden">
+                  <div className="h-[135px] w-full overflow-hidden bg-[#eaf0f8]">
                     <img
                       src={imageMap[item.title]}
                       alt={item.title}
-                      className="w-full h-full object-cover rounded-full"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                   </div>
 
-                  <h3 className="text-[#101828] text-[17px] font-medium leading-snug">
-                    {item.title}
-                  </h3>
+                  <div className="p-5">
+                    <h3 className="min-h-[45px] text-[16px] font-semibold leading-snug text-[#07152f]">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-2 text-[13px] leading-6 text-[#5d6b7c]">
+                      Learn this driver topic in simple, beginner-friendly words.
+                    </p>
+
+                    <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-medium text-blue-700">
+                      Know Details
+                      <ArrowRight size={15} />
+                    </span>
+                  </div>
                 </Link>
               ))}
           </div>
@@ -304,46 +324,7 @@ const AllAboutDrivers = () => {
 
       <FAQSection />
 
-      {/* CTA Section */}
-      <section className="w-full bg-white py-20 px-6 font-['Poppins'] overflow-hidden">
-        <div className="max-w-[1200px] mx-auto">
-          <div className="relative bg-[#f3f8ff] border border-[#dcecff] rounded-[34px] px-8 md:px-16 py-16 text-center overflow-hidden">
-
-            {/* Background Blur */}
-            <div className="absolute top-[-120px] left-[-100px] w-[260px] h-[260px] bg-[#1565C0]/10 rounded-full blur-[80px]" />
-            <div className="absolute bottom-[-120px] right-[-100px] w-[260px] h-[260px] bg-[#1565C0]/10 rounded-full blur-[80px]" />
-
-            {/* Small Label */}
-            <span className="relative z-10 inline-block text-[#1565C0] text-[16px] font-bold mb-5">
-              My Noventra
-            </span>
-
-            <h2 className="relative z-10 text-[#07152f] text-[36px] md:text-[40px]  leading-[1.12] max-w-[850px] mx-auto mb-6">
-              Understand How{" "}
-              <span className="text-[#1565C0]">Software Drivers</span>{" "}
-              Help Your Computer Work
-            </h2>
-
-            {/* Description */}
-            <p className="relative z-10 text-[#556577] text-[17px] leading-8 max-w-[760px] mx-auto mb-10">
-              Explore easy learning content about display, audio, WiFi, printer,
-              USB, Bluetooth, storage, and other software driver topics without
-              confusing technical language.
-            </p>
-
-            {/* Button */}
-            <Link
-              to="/about"
-              className="relative z-10 inline-flex items-center justify-center gap-4 h-[60px] px-10 rounded-full bg-[#1565C0] text-white text-[17px] font-bold shadow-[0_12px_30px_rgba(21,101,192,0.20)] hover:bg-[#0f55a5] transition"
-            >
-              Learn More
-              <span className="w-10 h-10 rounded-full bg-white text-[#1565C0] flex items-center justify-center">
-                <ArrowUpRight size={22} />
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section>
+     
     </div>
   );
 };

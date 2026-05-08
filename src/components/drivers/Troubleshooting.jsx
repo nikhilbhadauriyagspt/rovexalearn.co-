@@ -33,7 +33,7 @@ const Troubleshooting = () => {
           </h2>
 
           <p className="text-[#5b6673] text-[16px] leading-7">
-            My Noventra shares easy driver information so users can understand
+            Nexevonix shares easy driver information so users can understand
             how computers connect with hardware in everyday use.
           </p>
         </div>

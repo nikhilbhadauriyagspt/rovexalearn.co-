@@ -2,26 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Main Pages -->
   <url>
-    <loc>https://mynoventra.co/</loc>
+    <loc>https://nexevonix.com/</loc>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://mynoventra.co/about</loc>
+    <loc>https://nexevonix.com/about</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mynoventra.co/ask</loc>
+    <loc>https://nexevonix.com/ask</loc>
     <priority>0.8</priority>
   </url>
 
   
 
   <!-- Policies -->
-  <url><loc>https://mynoventra.co/privacy-policy</loc><priority>0.3</priority></url>
-  <url><loc>https://mynoventra.co/terms-of-service</loc><priority>0.3</priority></url>
-  <url><loc>https://mynoventra.co/cookie-policy</loc><priority>0.3</priority></url>
-  <url><loc>https://mynoventra.co/disclaimer</loc><priority>0.3</priority></url>
+  <url><loc>https://nexevonix.com/privacy-policy</loc><priority>0.3</priority></url>
+  <url><loc>https://nexevonix.com/terms-of-service</loc><priority>0.3</priority></url>
+  <url><loc>https://nexevonix.com/cookie-policy</loc><priority>0.3</priority></url>
+  <url><loc>https://nexevonix.com/disclaimer</loc><priority>0.3</priority></url>
 </urlset>
 
 

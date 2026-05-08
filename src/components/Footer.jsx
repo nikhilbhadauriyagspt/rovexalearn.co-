@@ -1,10 +1,11 @@
-import { Mail } from "lucide-react";
+import React from "react";
 import { Link } from "react-router-dom";
+import { Mail, ArrowRight } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-  const aboutLinks = [
+  const companyLinks = [
     { name: "Home", path: "/" },
     { name: "About Us", path: "/about" },
     { name: "Ask Us", path: "/ask" },
@@ -27,16 +28,13 @@ const Footer = () => {
 
   const LinkColumn = ({ title, links }) => (
     <div>
-      <h3 className="text-[#111827] text-[18px] font-bold mb-6">
-        {title}
-      </h3>
-
-      <div className="space-y-4">
+      <h3 className="mb-6 text-[17px] font-bold text-[#080d2f]">{title}</h3>
+      <div className="space-y-3.5">
         {links.map((link, index) => (
           <Link
             key={index}
             to={link.path}
-            className="block text-[#4b5563] text-[15px] hover:text-[#1565C0] transition"
+            className="block text-[14px] text-[#3f4758] transition hover:text-blue-700"
           >
             {link.name}
           </Link>
@@ -46,44 +44,68 @@ const Footer = () => {
   );
 
   return (
-    <footer className="w-full bg-[#f7f8fb] font-['Poppins'] overflow-hidden border-t border-[#edf0f5]">
-      <div className="max-w-[1500px] mx-auto px-6 lg:px-10 py-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
-          
-          <LinkColumn title="Useful Links" links={aboutLinks} />
-          <LinkColumn title="Driver Topics" links={driverTopics} />
-          <LinkColumn title="Policies" links={policies} />
+    <footer className="relative w-full overflow-hidden bg-[#eceff5] font-['Poppins']">
+      {/* White Top Area */}
+      <div className="absolute left-0 top-0 h-[150px] w-full bg-white" />
 
-          <div className="lg:text-center">
-            <Link to="/" className="inline-block mb-7">
+      {/* CTA */}
+      <div className="relative z-10 mx-auto max-w-[1620px] px-6 pt-20">
+        <div className="relative mx-auto overflow-hidden rounded-[8px] bg-blue-700 px-8 py-11 shadow-[0_28px_70px_rgba(15,23,42,0.20)] md:px-14 lg:px-16">
+          <div className="absolute right-[-95px] top-[-210px] h-[440px] w-[440px] rounded-full bg-[#ff744f]" />
+
+          <div className="relative z-10 flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+            <h2 className="max-w-[560px] text-[32px] leading-[1.25] text-white md:text-[42px]">
+              Start learning about software drivers.
+            </h2>
+
+            <Link
+              to="/ask"
+              className="inline-flex w-fit items-center gap-3 rounded-[4px] bg-white px-7 py-4 text-[15px] font-semibold text-[#080d2f] shadow-sm transition hover:-translate-y-1"
+            >
+              Ask Question
+              <ArrowRight size={18} />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer Main */}
+      <div className="relative z-10 mx-auto max-w-[1620px] px-6 pb-20 pt-20">
+        <div className="grid grid-cols-1 gap-50 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <Link to="/" className="mb-7 inline-block">
               <img
                 src="/logo-rok.avif"
-                alt="My Noventra"
+                alt="Nexevonix"
                 className="h-16 w-auto object-contain"
               />
             </Link>
 
-            <p className="text-[#4b5563] text-[15px] leading-7 max-w-[360px] lg:mx-auto mb-6">
-              Simple educational content about software drivers and computer
-              hardware topics.
+            <p className="mb-6 max-w-[330px] text-[14px] leading-7 text-[#3f4758]">
+              Simple educational content about software drivers, hardware
+              connection topics, and everyday computer learning.
             </p>
 
             <a
-              href="mailto:info@mynoventra.co"
-              className="inline-flex items-center gap-2 text-[#4b5563] text-[15px] hover:text-[#1565C0] transition"
+              href="mailto:info@nexevonix.com"
+              className="inline-flex items-center gap-2 text-[14px] text-[#3f4758] transition hover:text-blue-700"
             >
-              <Mail size={17} />
-              info@mynoventra.co
+              <Mail size={16} />
+              info@nexevonix.com
             </a>
-
           </div>
-        </div>
 
-        <div className="mt-12 pt-6 border-t border-[#e5e7eb] text-center">
-          <p className="text-[#4b5563] text-[14px]">
-            © {currentYear} My Noventra. All rights reserved.
-          </p>
+          <LinkColumn title="Company" links={companyLinks} />
+          <LinkColumn title="Driver Topics" links={driverTopics} />
+          <LinkColumn title="Policies" links={policies} />
         </div>
+      </div>
+
+      {/* Bottom */}
+      <div className="relative z-10 border-t border-[#d8dde7] py-6 text-center">
+        <p className="text-[13px] text-[#5f6b7a]">
+          Copyright © {currentYear} Nexevonix. All Rights Reserved
+        </p>
       </div>
     </footer>
   );
