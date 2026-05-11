@@ -21,7 +21,7 @@ const CookiePolicy = () => {
         <div className="space-y-12 leading-relaxed text-[15px]">
           <section className="space-y-6">
             <p>
-              This Cookie Policy explains how <strong>Nexevonix</strong> (“Company,” “we,” “us,” or “our”) uses cookies and similar tracking technologies when you visit our website <a href="http://nexevonix.com/" className="text-[#0074d9] font-semibold hover:underline">http://nexevonix.com/</a> (the “Website”). This policy should be read together with our <Link to="/privacy-policy" className="text-[#0074d9] font-semibold hover:underline">Privacy Policy</Link> and <Link to="/terms-of-service" className="text-[#0074d9] font-semibold hover:underline">Terms of Service</Link>.
+              This Cookie Policy explains how <strong>Swift Club Learn</strong> (“Company,” “we,” “us,” or “our”) uses cookies and similar tracking technologies when you visit our website <a href="http://swiftclublearn.co/" className="text-[#0074d9] font-semibold hover:underline">http://swiftclublearn.co/</a> (the “Website”). This policy should be read together with our <Link to="/privacy-policy" className="text-[#0074d9] font-semibold hover:underline">Privacy Policy</Link> and <Link to="/terms-of-service" className="text-[#0074d9] font-semibold hover:underline">Terms of Service</Link>.
             </p>
           </section>
 
@@ -35,7 +35,7 @@ const CookiePolicy = () => {
 
           <section className="space-y-6">
             <h2 className="text-2xl font-semibold text-zinc-800">2. How We Use Cookies</h2>
-            <p>Nexevonix uses cookies and similar technologies to:</p>
+            <p>Swift Club Learn uses cookies and similar technologies to:</p>
             <ul className="list-disc pl-10 space-y-4">
               <li>Ensure the Website functions properly</li>
               <li>Maintain security and prevent fraudulent activity</li>
@@ -97,7 +97,7 @@ const CookiePolicy = () => {
           <section className="space-y-6">
             <h2 className="text-2xl font-semibold text-zinc-800">6. Do Not Track Signals</h2>
             <p>
-              Some browsers offer a “Do Not Track” (DNT) feature. At this time, there is no uniform industry standard for recognizing DNT signals, and Nexevonix does not currently respond to such signals as detailed in our <Link to="/privacy-policy" className="text-[#0074d9] font-semibold hover:underline">Privacy Policy</Link>.
+              Some browsers offer a “Do Not Track” (DNT) feature. At this time, there is no uniform industry standard for recognizing DNT signals, and Swift Club Learn does not currently respond to such signals as detailed in our <Link to="/privacy-policy" className="text-[#0074d9] font-semibold hover:underline">Privacy Policy</Link>.
             </p>
           </section>
 
@@ -114,10 +114,10 @@ const CookiePolicy = () => {
               If you have questions or concerns about this Cookie Policy or our use of cookies, you may Learn More at:
             </p>
             <p className="text-2xl font-semibold mb-8">
-              <a href="mailto:info@nexevonix.com" className="text-white hover:text-blue-400 transition-colors underline">info@nexevonix.com</a>
+              <a href="mailto:info@swiftclublearn.co" className="text-white hover:text-blue-400 transition-colors underline">info@swiftclublearn.co</a>
             </p>
             <p className="text-zinc-500 text-[10px] font-medium uppercase tracking-[0.2em]">
-              Nexevonix &bull; User Privacy Division
+              Swift Club Learn &bull; User Privacy Division
             </p>
           </section>
         </div>

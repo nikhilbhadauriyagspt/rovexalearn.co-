@@ -11,12 +11,25 @@ const Footer = () => {
     { name: "Ask Us", path: "/ask" },
   ];
 
-  const driverTopics = [
-    { name: "Display & Graphics", path: "/drivers/graphics" },
-    { name: "Sound & Audio", path: "/drivers/audio" },
-    { name: "WiFi & Network", path: "/drivers/network" },
-    { name: "Printer Drivers", path: "/drivers/printer" },
-    { name: "USB & Bluetooth", path: "/drivers/usb" },
+  const driverTopics1 = [
+    { name: "Chipset Driver", path: "/drivers/chipset" },
+    { name: "Graphics Driver", path: "/drivers/graphics" },
+    { name: "Audio Driver", path: "/drivers/audio" },
+    { name: "Network Driver", path: "/drivers/network" },
+    { name: "Storage Controller", path: "/drivers/storage" },
+    { name: "USB Support", path: "/drivers/usb" },
+    { name: "Bluetooth Driver", path: "/drivers/bluetooth" },
+    { name: "Input Drivers", path: "/drivers/input" },
+  ];
+
+  const driverTopics2 = [
+    { name: "Printer Driver", path: "/drivers/printer" },
+    { name: "Scanner Support", path: "/drivers/scanner" },
+    { name: "Webcam Driver", path: "/drivers/webcam" },
+    { name: "BIOS/UEFI", path: "/drivers/bios" },
+    { name: "Security Drivers", path: "/drivers/security" },
+    { name: "Monitor Driver", path: "/drivers/monitor" },
+    { name: "Advanced Display", path: "/drivers/advanced" },
   ];
 
   const policies = [
@@ -28,13 +41,18 @@ const Footer = () => {
 
   const LinkColumn = ({ title, links }) => (
     <div>
-      <h3 className="mb-6 text-[17px] font-bold text-[#080d2f]">{title}</h3>
-      <div className="space-y-3.5">
+      {title && (
+        <h3 className="mb-4 text-[16px] font-semibold text-[#07152f]">
+          {title}
+        </h3>
+      )}
+
+      <div className={`space-y-2.5 ${!title ? "lg:mt-[40px]" : ""}`}>
         {links.map((link, index) => (
           <Link
             key={index}
             to={link.path}
-            className="block text-[14px] text-[#3f4758] transition hover:text-blue-700"
+            className="block text-[14px] leading-6 text-[#4f5f73] transition hover:text-blue-700"
           >
             {link.name}
           </Link>
@@ -44,67 +62,59 @@ const Footer = () => {
   );
 
   return (
-    <footer className="relative w-full overflow-hidden bg-[#eceff5] font-['Poppins']">
-      {/* White Top Area */}
-      <div className="absolute left-0 top-0 h-[150px] w-full bg-white" />
+    <footer className="w-full overflow-hidden bg-[#f3f7ff] font-['Poppins']">
+      {/* Compact Full Width CTA */}
+      <div className="w-full bg-blue-700 px-6 py-9">
+        <div className="mx-auto flex max-w-[1500px] flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <h2 className="max-w-[920px] text-[26px] leading-tight text-white md:text-[30px]">
+            Learn software driver topics in a simple and clear way.
+          </h2>
 
-      {/* CTA */}
-      <div className="relative z-10 mx-auto max-w-[1620px] px-6 pt-20">
-        <div className="relative mx-auto overflow-hidden rounded-[8px] bg-blue-700 px-8 py-11 shadow-[0_28px_70px_rgba(15,23,42,0.20)] md:px-14 lg:px-16">
-          <div className="absolute right-[-95px] top-[-210px] h-[440px] w-[440px] rounded-full bg-[#ff744f]" />
-
-          <div className="relative z-10 flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
-            <h2 className="max-w-[560px] text-[32px] leading-[1.25] text-white md:text-[42px]">
-              Start learning about software drivers.
-            </h2>
-
-            <Link
-              to="/ask"
-              className="inline-flex w-fit items-center gap-3 rounded-[4px] bg-white px-7 py-4 text-[15px] font-semibold text-[#080d2f] shadow-sm transition hover:-translate-y-1"
-            >
-              Ask Question
-              <ArrowRight size={18} />
-            </Link>
-          </div>
+          <Link
+            to="/ask"
+            className="inline-flex w-fit items-center gap-3 rounded-full bg-white px-7 py-3.5 text-[14px] font-semibold text-blue-700 transition hover:-translate-y-1"
+          >
+            Ask Question
+            <ArrowRight size={17} />
+          </Link>
         </div>
       </div>
 
-      {/* Footer Main */}
-      <div className="relative z-10 mx-auto max-w-[1620px] px-6 pb-20 pt-20">
-        <div className="grid grid-cols-1 gap-50 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <Link to="/" className="mb-7 inline-block">
-              <img
-                src="/logo-rok.avif"
-                alt="Nexevonix"
-                className="h-16 w-auto object-contain"
-              />
-            </Link>
+      {/* Main Footer */}
+      <div className="mx-auto grid max-w-[1500px] grid-cols-1 gap-9 px-6 py-12 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="lg:pr-8">
+          <Link to="/" className="mb-5 inline-block">
+            <img
+              src="/logo.png"
+              alt="Swift Club Learn"
+              className="h-18 w-auto bg-blue-700 p-3 rounded-full object-contain"
+            />
+          </Link>
 
-            <p className="mb-6 max-w-[330px] text-[14px] leading-7 text-[#3f4758]">
-              Simple educational content about software drivers, hardware
-              connection topics, and everyday computer learning.
-            </p>
+          <p className="mb-4 max-w-[340px] text-[14px] leading-7 text-[#4f5f73]">
+            Beginner-friendly educational content about software drivers,
+            hardware communication, and everyday computer learning.
+          </p>
 
-            <a
-              href="mailto:info@nexevonix.com"
-              className="inline-flex items-center gap-2 text-[14px] text-[#3f4758] transition hover:text-blue-700"
-            >
-              <Mail size={16} />
-              info@nexevonix.com
-            </a>
-          </div>
-
-          <LinkColumn title="Company" links={companyLinks} />
-          <LinkColumn title="Driver Topics" links={driverTopics} />
-          <LinkColumn title="Policies" links={policies} />
+          <a
+            href="mailto:info@swiftclublearn.co"
+            className="inline-flex items-center gap-2 text-[14px] text-[#4f5f73] transition hover:text-blue-700"
+          >
+            <Mail size={15} />
+            info@swiftclublearn.co
+          </a>
         </div>
+
+        <LinkColumn title="Company" links={companyLinks} />
+        <LinkColumn title="Driver Topics" links={driverTopics1} />
+        <LinkColumn title="" links={driverTopics2} />
+        <LinkColumn title="Policies" links={policies} />
       </div>
 
       {/* Bottom */}
-      <div className="relative z-10 border-t border-[#d8dde7] py-6 text-center">
+      <div className="border-t border-blue-100 bg-white/60 py-5 text-center">
         <p className="text-[13px] text-[#5f6b7a]">
-          Copyright © {currentYear} Nexevonix. All Rights Reserved
+          Copyright © {currentYear} Swift Club Learn. All Rights Reserved.
         </p>
       </div>
     </footer>

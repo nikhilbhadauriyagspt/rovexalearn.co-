@@ -1,4 +1,11 @@
-import { Mail, ArrowRight, CheckCircle2, MessageSquare } from "lucide-react";
+import {
+  Mail,
+  ArrowRight,
+  CheckCircle2,
+  MessageSquare,
+  BookOpen,
+  Send,
+} from "lucide-react";
 import { useState } from "react";
 import { CONTACT_API_URL } from "../config";
 
@@ -19,7 +26,7 @@ const AskSection = () => {
       email: data.email,
       category: data.category,
       message: data.message,
-      site_origin: "nexevonix.com",
+      site_origin: "swiftclublearn.co",
     };
 
     try {
@@ -34,7 +41,7 @@ const AskSection = () => {
       if (response.ok && (result.status === "success" || result.success)) {
         setIsSuccess(true);
         e.target.reset();
-        setTimeout(() => setIsSuccess(false), 5000);
+        setTimeout(() => setIsSuccess(false), 4000);
       } else {
         alert("Submission failed. Please try again.");
       }
@@ -47,94 +54,98 @@ const AskSection = () => {
   };
 
   return (
-    <section id="ask" className="overflow-hidden bg-white font-['Poppins']">
+    <section className="overflow-hidden bg-white font-['Poppins']">
       {/* Toast */}
       <div
-        className={`fixed bottom-8 right-8 z-[100] transition-all duration-500 ${
+        className={`fixed bottom-6 right-6 z-[100] transition-all duration-500 ${
           isSuccess
             ? "translate-y-0 opacity-100"
             : "pointer-events-none translate-y-12 opacity-0"
         }`}
       >
-        <div className="flex items-center gap-4 rounded-xl border border-[#e5e7eb] bg-white px-6 py-5 text-[#10163A] shadow-xl">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-700 text-white">
-            <CheckCircle2 size={20} />
-          </div>
+        <div className="flex items-center gap-3 rounded-2xl bg-white px-5 py-4 shadow-[0_18px_45px_rgba(15,23,42,0.12)]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-700 text-white">
+            <CheckCircle2 size={18} />
+          </span>
           <div>
-            <p className="text-sm font-semibold">Question Received</p>
-            <p className="text-xs text-[#5f6470]">
-              Thank you for sharing your learning topic.
+            <p className="text-[14px] font-semibold text-[#10163A]">
+              Question Sent
+            </p>
+            <p className="text-[12px] text-[#5f6470]">
+              Your learning topic has been received.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-[#CDEFF4] px-6 py-24">
-        <div className="absolute left-[-90px] top-[45%] h-48 w-48 rounded-full bg-[#5ac6c4]/60" />
-        <div className="absolute right-[-70px] top-[35%] h-36 w-36 rounded-full border-[8px] border-blue-500/30" />
-        <div className="absolute left-[8%] top-[18%] h-10 w-10 rounded-full bg-pink-400/80" />
+      {/* Header */}
+      <section className="relative bg-[#f3f7ff] px-6 py-18">
+        <div className="mx-auto grid max-w-[1350px] grid-cols-1 items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[12px] font-medium text-blue-700 shadow-sm">
+              <MessageSquare size={14} />
+              Ask Swift Club Learn
+            </span>
 
-        <div className="relative z-10 mx-auto max-w-[1050px] text-center">
-          <span className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/90 px-5 py-2 text-[14px] font-medium text-blue-700 shadow-sm">
-            <MessageSquare size={17} />
-            Driver Learning Questions
-          </span>
+            <h1 className="max-w-[620px] text-[34px] leading-[1.1] text-[#10163A] md:text-[52px]">
+              Have a Question About{" "}
+              <span className="text-blue-700">Driver Topics?</span>
+            </h1>
 
-          <h1 className="mx-auto max-w-[900px] text-[40px]  leading-[1.1] tracking-[-1px] text-[#10163A] md:text-[62px]">
-            Ask a Simple Question <br />
-            About <span className="text-blue-700">Software Drivers</span>
-          </h1>
+            <p className="mt-5 max-w-[610px] text-[15px] leading-8 text-[#526070]">
+              Send us a simple learning question about software drivers,
+              hardware connection basics, or common device driver topics.
+            </p>
+          </div>
 
-          <p className="mx-auto mt-6 max-w-[760px] text-[16px] leading-8 text-[#33415f] md:text-[18px]">
-            Share the driver topic you want to understand. You can ask about
-            display, sound, WiFi, printer, USB, storage, or general device
-            connection basics.
-          </p>
-
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            {["Display", "Audio", "WiFi", "Printer", "USB", "Storage"].map(
-              (item) => (
-                <span
-                  key={item}
-                  className="rounded-full bg-white/85 px-5 py-2 text-[14px] font-medium text-[#17213f] shadow-sm"
-                >
-                  {item} Drivers
-                </span>
-              )
-            )}
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {["Display", "Audio", "Network", "Printer"].map((item) => (
+              <div
+                key={item}
+                className="rounded-2xl bg-white px-5 py-6 text-center shadow-[0_14px_35px_rgba(15,23,42,0.05)]"
+              >
+                <BookOpen className="mx-auto mb-3 text-blue-700" size={24} />
+                <p className="text-[14px] font-medium text-[#10163A]">
+                  {item}
+                </p>
+                <p className="mt-1 text-[12px] text-[#6b7280]">Drivers</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Form Section */}
-      <section className="bg-white px-6 py-24">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 lg:grid-cols-[38%_62%]">
+      {/* Form Area */}
+      <section className="px-6 py-20">
+        <div className="mx-auto grid max-w-[1350px] grid-cols-1 gap-8 lg:grid-cols-[35%_65%]">
           {/* Left Info */}
-          <div className="rounded-[10px] bg-blue-700 px-8 py-9 text-white shadow-[0_28px_55px_rgba(37,99,235,0.22)] md:p-10">
-            <div className="mb-8">
-              <MessageSquare size={42} />
+          <div className="rounded-[26px] bg-[#10163A] p-8 text-white">
+            <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
+              <MessageSquare size={26} />
             </div>
 
-            <h2 className="mb-5 text-[32px] leading-[1.15]">
-              Share Your Learning Topic
+            <h2 className="mb-4 text-[26px] leading-snug">
+              What to Ask About
             </h2>
 
-            <p className="mb-8 text-[15px] leading-8 text-white/85">
-              This page is for educational questions only. Write the driver topic
-              you want to learn about, and keep your message simple and clear.
+            <p className="mb-7 text-[14px] leading-7 text-white/75">
+              This form is for educational driver questions only. Keep your
+              message focused on what you want to understand.
             </p>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               {[
-                "Understand what a driver does",
-                "Learn common device topics",
-                "Ask beginner-friendly questions",
-                "Keep the message educational",
+                "What a specific driver does",
+                "How devices connect with your computer",
+                "Basic meaning of driver categories",
+                "General learning topics only",
               ].map((item, index) => (
                 <div key={index} className="flex items-start gap-3">
-                  <CheckCircle2 size={19} className="mt-1 shrink-0" />
-                  <span className="text-[15px] leading-6 text-white/90">
+                  <CheckCircle2
+                    size={17}
+                    className="mt-1 shrink-0 text-blue-300"
+                  />
+                  <span className="text-[13px] leading-6 text-white/85">
                     {item}
                   </span>
                 </div>
@@ -142,35 +153,41 @@ const AskSection = () => {
             </div>
 
             <a
-              href="mailto:info@nexevonix.com"
-              className="mt-8 inline-flex items-center gap-3 rounded-md bg-white px-6 py-4 text-[14px] font-semibold text-blue-700"
+              href="mailto:info@swiftclublearn.co"
+              className="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-5 py-3 text-[13px] font-semibold text-blue-700"
             >
-              <Mail size={17} />
-              info@nexevonix.com
+              <Mail size={15} />
+              info@swiftclublearn.co
             </a>
           </div>
 
           {/* Form */}
-          <div className="rounded-[10px] bg-[#f3f6fb] p-6 shadow-[0_14px_35px_rgba(15,23,42,0.07)] md:p-10 lg:p-12">
-            <div className="mb-9">
-              <h2 className="mb-4 text-[34px]  text-[#10163A]">
-                Send a Question
-              </h2>
+          <div className="rounded-[26px] border border-blue-100 bg-[#f8fbff] p-7 md:p-10">
+            <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div>
+                <span className="mb-3 inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wide text-blue-700">
+                  <Send size={14} />
+                  Question Form
+                </span>
 
-              <p className="max-w-[650px] text-[16px] leading-7 text-[#526477]">
-                Fill out the form with your driver learning topic. This is for
-                general education, not software download or installation help.
+                <h2 className="text-[30px] leading-tight text-[#10163A] md:text-[38px]">
+                  Send Your Topic
+                </h2>
+              </div>
+
+              <p className="max-w-[420px] text-[14px] leading-7 text-[#526477]">
+                Share a clear question about software driver learning.
               </p>
             </div>
 
-            <form className="space-y-6" onSubmit={handleSubmit}>
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <form className="space-y-5" onSubmit={handleSubmit}>
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <input
                   required
                   name="firstName"
                   type="text"
                   placeholder="First name"
-                  className="w-full rounded-md border border-[#dce3ee] bg-white px-5 py-4 outline-none transition focus:border-blue-700"
+                  className="h-[52px] w-full rounded-xl border border-[#dce3ee] bg-white px-5 text-[14px] outline-none transition focus:border-blue-700"
                 />
 
                 <input
@@ -178,27 +195,27 @@ const AskSection = () => {
                   name="lastName"
                   type="text"
                   placeholder="Last name"
-                  className="w-full rounded-md border border-[#dce3ee] bg-white px-5 py-4 outline-none transition focus:border-blue-700"
+                  className="h-[52px] w-full rounded-xl border border-[#dce3ee] bg-white px-5 text-[14px] outline-none transition focus:border-blue-700"
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <input
                   required
                   name="email"
                   type="email"
                   placeholder="Email address"
-                  className="w-full rounded-md border border-[#dce3ee] bg-white px-5 py-4 outline-none transition focus:border-blue-700"
+                  className="h-[52px] w-full rounded-xl border border-[#dce3ee] bg-white px-5 text-[14px] outline-none transition focus:border-blue-700"
                 />
 
                 <select
                   required
                   name="category"
                   defaultValue=""
-                  className="w-full rounded-md border border-[#dce3ee] bg-white px-5 py-4 outline-none transition focus:border-blue-700"
+                  className="h-[52px] w-full rounded-xl border border-[#dce3ee] bg-white px-5 text-[14px] outline-none transition focus:border-blue-700"
                 >
                   <option value="" disabled>
-                    Select a topic
+                    Select driver topic
                   </option>
                   <option value="Driver Basics">Driver Basics</option>
                   <option value="Display Drivers">Display Drivers</option>
@@ -215,21 +232,21 @@ const AskSection = () => {
                 required
                 name="message"
                 rows="5"
-                placeholder="Write the driver topic you want to learn about..."
-                className="w-full resize-none rounded-md border border-[#dce3ee] bg-white px-5 py-4 outline-none transition focus:border-blue-700"
+                placeholder="Example: I want to understand what a graphics driver does..."
+                className="w-full resize-none rounded-xl border border-[#dce3ee] bg-white px-5 py-4 text-[14px] outline-none transition focus:border-blue-700"
               />
 
               <button
                 disabled={isSubmitting}
                 aria-label="send driver learning question"
-                className="inline-flex items-center justify-center gap-3 rounded-md bg-blue-700 px-9 py-4 text-[15px] font-semibold text-white transition hover:bg-blue-800 disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-700 px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-blue-800 disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
                 ) : (
                   <>
-                    Send Question
-                    <ArrowRight size={18} />
+                    Submit Question
+                    <ArrowRight size={16} />
                   </>
                 )}
               </button>

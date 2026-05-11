@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nexevonix.com/sitemap.xml
+Sitemap: https://swiftclublearn.co/sitemap.xml
 
 

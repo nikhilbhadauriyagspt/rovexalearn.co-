@@ -10,24 +10,25 @@ import {
   ShieldCheck,
   Layers,
   CheckCircle2,
+  Sparkles,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const About = () => {
-  const cards = [
+  const values = [
     {
-      title: "Why We Started",
-      text: "Nexevonix was created to make software driver learning simple for everyday computer users.",
+      title: "Built for Easy Reading",
+      text: "Driver topics are explained in simple language so beginners can understand the basics without technical pressure.",
       icon: BookOpen,
     },
     {
-      title: "What We Explain",
-      text: "We explain display, audio, WiFi, printer, USB, storage, and system driver topics in easy words.",
+      title: "Covers Everyday Devices",
+      text: "Learn about display, audio, WiFi, printer, USB, Bluetooth, chipset, and other common driver categories.",
       icon: Layers,
     },
     {
-      title: "Educational Only",
-      text: "Our content is only for learning. We do not offer downloads, repairs, remote help, or installation services.",
+      title: "Information Only",
+      text: "Swift Club Learn is an educational website. We do not provide downloads, repair work, remote support, or installation services.",
       icon: ShieldCheck,
     },
   ];
@@ -35,32 +36,32 @@ const About = () => {
   const topics = [
     {
       title: "Display & Graphics",
-      text: "Learn how graphics drivers support screen resolution, visuals, and display behavior.",
+      text: "Understand how graphics drivers support resolution, screen clarity, display output, and visual performance.",
       icon: Monitor,
     },
     {
       title: "Audio & Sound",
-      text: "Understand how audio drivers help speakers, headphones, and microphones work.",
+      text: "Learn how sound drivers help speakers, headphones, microphones, and volume controls work properly.",
       icon: Volume2,
     },
     {
       title: "WiFi & Network",
-      text: "Explore how network drivers help your computer connect with internet and routers.",
+      text: "Explore how network drivers help computers connect with WiFi, routers, Ethernet, and wireless devices.",
       icon: Wifi,
     },
     {
       title: "Printer Drivers",
-      text: "Know how printer drivers help your system recognize printers and print commands.",
+      text: "Read how printer drivers help your computer recognize printers and prepare print commands.",
       icon: Printer,
     },
     {
       title: "USB & Bluetooth",
-      text: "Learn how connection drivers support wired and wireless devices.",
+      text: "Learn how connection drivers support wired devices, wireless pairing, and everyday device detection.",
       icon: Usb,
     },
     {
       title: "Chipset & System",
-      text: "Read about core drivers that help parts of your computer communicate properly.",
+      text: "Understand core driver topics that help internal computer parts communicate with the operating system.",
       icon: Cpu,
     },
   ];
@@ -68,149 +69,219 @@ const About = () => {
   return (
     <div className="overflow-hidden bg-white font-['Poppins'] text-[#10163A]">
       {/* HERO */}
-      <section className="relative overflow-hidden h-[800px] bg-[#CDEFF4] px-6 py-24 font-['Poppins']">
-        <div className="absolute left-[-90px] top-[45%] h-48 w-48 rounded-full bg-[#5ac6c4]/60" />
-        <div className="absolute right-[-70px] top-[35%] h-36 w-36 rounded-full border-[8px] border-blue-500/30" />
-        <div className="absolute left-[8%] top-[18%] h-10 w-10 rounded-full bg-pink-400/80" />
+      <section className="relative overflow-hidden bg-[#f3f7ff] px-6 py-24 lg:py-28">
+        <div className="absolute -left-28 top-20 h-72 w-72 rounded-full bg-blue-100 blur-2xl" />
+        <div className="absolute -right-24 bottom-20 h-80 w-80 rounded-full bg-sky-100 blur-2xl" />
 
-        <div className="relative z-10 mx-auto max-w-[1050px] text-center">
-          <span className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/90 px-5 py-2 text-[14px] font-medium text-blue-700 shadow-sm">
-            <BookOpen size={17} />
-            About Nexevonix
-          </span>
+        <div className="relative z-10 mx-auto grid max-w-[1750px] grid-cols-1 items-center gap-16 lg:grid-cols-2">
+          <div>
+            <span className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-[14px] font-medium text-blue-700 shadow-sm">
+              About Swift Club Learn
+            </span>
 
-          <h1 className="mx-auto max-w-[900px] text-[40px]  leading-[1.1] tracking-[-1px] text-[#10163A] md:text-[62px]">
-            Driver Learning Made <br />
-            Simple for Everyday Users
-          </h1>
+            <h1 className="max-w-[720px] text-[35px] leading-[1.08] tracking-[-1px] text-[#10163A] md:text-[50px]">
+              A Clear Place to Learn About Software Drivers.
+            </h1>
 
-          <p className="mx-auto mt-6 max-w-[760px] text-[16px] leading-8 text-[#33415f] md:text-[18px]">
-            Nexevonix explains software driver topics in clear, simple language.
-            Learn how display, audio, WiFi, printer, USB, Bluetooth, and system
-            drivers help your computer work with hardware.
-          </p>
+            <p className="mt-6 max-w-[650px] text-[17px] leading-8 text-[#526070]">
+              Swift Club Learn helps everyday users understand how software drivers
+              connect computers with hardware. Our content keeps driver learning
+              simple, calm, and easy to follow.
+            </p>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            {["Display", "Audio", "WiFi", "Printer", "USB", "Bluetooth"].map(
-              (item) => (
-                <span
-                  key={item}
-                  className="rounded-full bg-white/85 px-5 py-2 text-[14px] font-medium text-[#17213f] shadow-sm"
-                >
-                  {item} Drivers
-                </span>
-              )
-            )}
+            <div className="mt-9 flex flex-wrap gap-3">
+              {["Display", "Audio", "Network", "Printer", "USB",].map(
+                (item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-blue-100 bg-white px-5 py-2 text-[14px] text-[#26364a] shadow-sm"
+                  >
+                    {item} Learning
+                  </span>
+                )
+              )}
+            </div>
+
+            <div className="mt-10">
+              <Link
+                to="/ask"
+                className="inline-flex items-center gap-3 rounded-full bg-blue-700 px-8 py-4 text-[15px] font-semibold text-white shadow-[0_18px_35px_rgba(37,99,235,0.25)] transition hover:-translate-y-1 hover:bg-blue-800"
+              >
+Learn More                <ArrowRight size={18} />
+              </Link>
+            </div>
           </div>
 
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link
-              to="/ask"
-              className="inline-flex items-center gap-3 rounded-md bg-blue-700 px-8 py-4 text-[15px] font-semibold text-white shadow-[0_18px_35px_rgba(37,99,235,0.25)] transition hover:-translate-y-1 hover:bg-blue-800"
-            >
-              Learn More
-              <ArrowRight size={18} />
-            </Link>
+          <div className="relative mx-auto min-h-[560px] w-full max-w-[650px]">
+            <div className="absolute right-0 top-0 h-[470px] w-[78%] rounded-[34px] bg-blue-700" />
 
-           
-          </div>
-        </div>
-      </section>
-      {/* WHY STARTED */}
-      <section className="bg-white px-6 py-24">
-        <div className="mx-auto grid max-w-[1450px] grid-cols-1 items-center gap-16 lg:grid-cols-2">
-          <div className="relative mx-auto min-h-[520px] w-full max-w-[620px]">
-           
-
-            <div className="absolute left-[12%] top-0 h-[430px] w-[380px] overflow-hidden rounded-md shadow-[0_20px_50px_rgba(15,23,42,0.12)]">
+            <div className="absolute left-0 top-16 z-10 h-[390px] w-[72%] overflow-hidden rounded-[34px] border-[10px] border-white shadow-[0_30px_70px_rgba(15,23,42,0.18)]">
               <img
                 src="/why-driver-man.avif"
-                alt="Why driver learning matters"
+                alt="Learning about software drivers"
                 className="h-full w-full object-cover"
               />
             </div>
 
-            <div className="absolute bottom-[20px] left-[2%] z-20 w-[300px] rounded-md bg-blue-700 p-8 text-white shadow-[0_25px_55px_rgba(37,99,235,0.28)]">
-              <span className="mb-5 inline-block rounded-full bg-white/20 px-5 py-2 text-[13px]">
-                Why We Started
-              </span>
-
-              <h3 className="mb-4 text-[32px] font-bold leading-[1.15]">
-                Learn Before You Update
+            <div className="absolute bottom-8 right-5 z-20 w-[330px] rounded-[26px] bg-white p-6 shadow-[0_25px_60px_rgba(15,23,42,0.16)]">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-700">
+                <BookOpen size={22} />
+              </div>
+              <h3 className="text-[20px] leading-snug text-[#10163A]">
+                Learn the role of drivers before changing device settings.
               </h3>
-
-              <p className="text-[15px] leading-7 text-white/85">
-                Understand what drivers do before changing device settings.
+              <p className="mt-3 text-[14px] leading-6 text-[#5d6b7c]">
+                Simple driver education for common computer hardware topics.
               </p>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="max-w-[660px]">
-            <h2 className="mb-5 text-[38px]  leading-[1.14] tracking-[-1px] md:text-[45px]">
-              Helping Users <br />
-              Understand Drivers <br />
-              <span className="text-blue-700">Without Confusion.</span>
-            </h2>
-
-            <p className="mb-8 text-[16px] leading-8 text-[#5b6474]">
-              Many people use computers every day, but driver topics often feel
-              too technical. Nexevonix explains the basics in a clear and
-              friendly way so users can understand how hardware and software work
-              together.
+      {/* INTRO / PURPOSE */}
+      <section className="bg-white px-6 py-24">
+        <div className="mx-auto grid max-w-[1750px] grid-cols-1 gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="rounded-[30px] bg-[#10163A] p-9 text-white md:p-12">
+            <p className="mb-4 text-[14px] font-semibold uppercase tracking-wide text-blue-200">
+              Why this site exists
             </p>
 
-            <div className="space-y-4">
-              {[
-                "Clear explanations for common driver topics.",
-                "Simple learning for display, audio, network, printer, and USB drivers.",
-                "Educational content only, written for beginner understanding.",
-              ].map((item, index) => (
-                <div key={index} className="flex items-start gap-3">
-                  <CheckCircle2
-                    size={21}
-                    className="mt-1 shrink-0 text-green-600"
-                  />
-                  <p className="text-[16px] font-medium leading-7 text-[#10163A]">
-                    {item}
+            <h2 className="mb-6 text-[34px] leading-[1.18] md:text-[44px]">
+              Driver terms should not feel difficult to understand.
+            </h2>
+
+            <p className="text-[16px] leading-8 text-white/75">
+              Many users hear words like graphics driver, chipset driver, or
+              network driver without knowing what they actually do. Swift Club Learn was
+              created to explain these topics in a more human and readable way.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {values.map((item, index) => {
+              const Icon = item.icon;
+
+              return (
+                <div
+                  key={index}
+                  className="rounded-[28px] border border-blue-100 bg-[#f3f7ff] p-7 transition hover:-translate-y-2 hover:bg-white hover:shadow-[0_20px_50px_rgba(15,23,42,0.08)]"
+                >
+                  <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-700 text-white">
+                    <Icon size={26} />
+                  </div>
+
+                  <h3 className="mb-4 text-[21px] leading-snug text-[#10163A]">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-[15px] leading-7 text-[#5d6b7c]">
+                    {item.text}
                   </p>
                 </div>
-              ))}
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* LEARNING FLOW */}
+      <section className="bg-[#f3f7ff] px-6 py-24">
+        <div className="mx-auto max-w-[1750px]">
+          <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="mb-4 text-[14px] font-semibold uppercase tracking-wide text-blue-700">
+                How Swift Club Learn explains drivers
+              </p>
+
+              <h2 className="max-w-[720px] text-[36px] leading-[1.15] text-[#10163A] md:text-[46px]">
+                Simple learning steps for common driver topics.
+              </h2>
             </div>
+
+            <p className="max-w-[520px] text-[16px] leading-8 text-[#5d6b7c]">
+              Each topic is written to help users understand what a driver does,
+              where it is commonly used, and why it matters for daily computer
+              use.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {[
+              {
+                step: "01",
+                title: "Understand the device",
+                text: "Start with the hardware type, such as display, sound, printer, USB, or network connection.",
+              },
+              {
+                step: "02",
+                title: "Learn the driver role",
+                text: "See how the driver helps the operating system communicate with that device.",
+              },
+              {
+                step: "03",
+                title: "Read common examples",
+                text: "Explore simple everyday examples without service claims, downloads, or technical confusion.",
+              },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="rounded-[28px] bg-white p-8 shadow-[0_16px_45px_rgba(15,23,42,0.06)]"
+              >
+                <span className="mb-8 inline-flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-[16px] font-semibold text-blue-700">
+                  {item.step}
+                </span>
+
+                <h3 className="mb-4 text-[24px] leading-snug text-[#10163A]">
+                  {item.title}
+                </h3>
+
+                <p className="text-[15px] leading-7 text-[#5d6b7c]">
+                  {item.text}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* TOPICS */}
-      <section className="bg-[#f3f6fb] px-6 py-24">
-        <div className="mx-auto max-w-[1450px]">
-          <div className="mb-12 text-center">
-            <h2 className="text-[34px]  leading-tight md:text-[42px]">
-              Explore Driver Learning Topics
+      <section className="bg-white px-6 py-24">
+        <div className="mx-auto max-w-[1750px]">
+          <div className="mb-14 text-center">
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-blue-50 px-5 py-2 text-[14px] font-medium text-blue-700">
+              <BookOpen size={16} />
+              Driver Topics
+            </span>
+
+            <h2 className="text-[34px] leading-tight text-[#10163A] md:text-[44px]">
+              Topics You Can Learn on Swift Club Learn
             </h2>
-            <p className="mx-auto mt-3 max-w-[650px] text-[16px] leading-7 text-[#5f6b7a]">
-              Simple educational topics to understand common software drivers in
-              a clean and easy way.
+
+            <p className="mx-auto mt-4 max-w-[680px] text-[16px] leading-7 text-[#5f6b7a]">
+              A clean overview of common driver categories explained for normal
+              computer users.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {topics.map((item, index) => {
               const Icon = item.icon;
 
               return (
                 <div
                   key={index}
-                  className="flex gap-5 rounded-[10px] bg-white p-6 shadow-[0_14px_35px_rgba(15,23,42,0.07)]"
+                  className="group flex min-h-[210px] gap-6 rounded-[28px] border border-blue-100 bg-white p-7 shadow-[0_14px_40px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-2 hover:bg-blue-700"
                 >
-                  <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-[16px] bg-blue-700 text-white">
-                    <Icon size={27} />
+                  <div className="flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 transition group-hover:bg-white">
+                    <Icon size={30} />
                   </div>
 
                   <div>
-                    <h3 className="mb-2 text-[20px] ">
+                    <h3 className="mb-3 text-[22px] leading-snug text-[#10163A] transition group-hover:text-white">
                       {item.title}
                     </h3>
-                    <p className="text-[15px] leading-7 text-[#5d6b7c]">
+
+                    <p className="text-[15px] leading-7 text-[#5d6b7c] transition group-hover:text-white/85">
                       {item.text}
                     </p>
                   </div>
@@ -221,46 +292,7 @@ const About = () => {
         </div>
       </section>
 
-      {/* PURPOSE */}
-      <section className="bg-white px-6 py-24">
-        <div className="mx-auto mb-14 max-w-[900px] text-center">
-          <h2 className="text-[34px]  leading-tight md:text-[42px]">
-            Clear Driver Education,{" "}
-            <span className="text-blue-700">Made for Everyone</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-[650px] text-[16px] leading-7 text-[#5f6b7a]">
-            Our goal is to make driver knowledge easier to read, easier to
-            understand, and useful for everyday computer users.
-          </p>
-        </div>
-
-        <div className="mx-auto grid max-w-[1250px] grid-cols-1 gap-7 md:grid-cols-3">
-          {cards.map((item, index) => {
-            const Icon = item.icon;
-
-            return (
-              <div
-                key={index}
-                className="rounded-[8px] bg-blue-700 px-8 py-9 text-white shadow-[0_28px_55px_rgba(37,99,235,0.22)]"
-              >
-                <div className="mb-10 text-white">
-                  <Icon size={38} />
-                </div>
-
-                <h3 className="mb-4 text-[22px]  leading-snug">
-                  {item.title}
-                </h3>
-
-                <p className="text-[15px] leading-7 text-white/85">
-                  {item.text}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-
+    
     </div>
   );
 };

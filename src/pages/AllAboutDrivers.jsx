@@ -24,6 +24,7 @@ import {
   Clock,
   ArrowRight,
   Check,
+  BookOpen,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import AboutSection from '../components/drivers/AboutSection';
@@ -192,18 +193,75 @@ const AllAboutDrivers = () => {
 
   return (
     <div className="bg-white font-['Poppins']">
-      <CategoryOverview onAction={() => { }} />
       <AboutSection />
 
       {/* Why Drivers Matter */}
-      <section className="w-full overflow-hidden bg-white px-6 py-24 font-['Poppins']">
+      <section className="w-full overflow-hidden bg-[#eff7ff] px-6 py-24 font-['Poppins']">
         <div className="mx-auto grid max-w-[1450px] grid-cols-1 items-center gap-16 lg:grid-cols-2">
 
-          {/* Left Image */}
-          <div className="relative mx-auto min-h-[560px] w-full max-w-[620px]">
+          {/* Left Content */}
+          <div className="max-w-[650px]">
+            <p className="mb-4 inline-flex items-center gap-2 text-[14px] font-semibold uppercase tracking-wide text-blue-700">
+              <span className="h-2 w-2 rounded-full bg-blue-700" />
+              Why Drivers Matter
+            </p>
 
+            <h2 className="mb-6 text-[25px] leading-[1.15] tracking-[-1px] text-[#10163A] md:text-[30px]">
+              Learn How Drivers Help
+              Your Devices Work <span className="text-blue-700">With Your Computer.</span>
+            </h2>
 
-            <div className="absolute left-[12%] top-0 h-[430px] w-[380px] overflow-hidden rounded-md shadow-[0_20px_50px_rgba(15,23,42,0.12)]">
+            <p className="mb-10 max-w-[590px] text-[16px] leading-8 text-[#5b6474]">
+              Swift Club Learn explains software driver topics in a simple learning format.
+              You can understand how display, sound, network, printer, USB, and other
+              drivers help the operating system communicate with connected hardware.
+            </p>
+
+            <div className="relative mb-10 space-y-8">
+              {[
+                {
+                  title: "Driver Basics",
+                  text: "Learn what drivers do and why they are needed for hardware communication.",
+                },
+                {
+                  title: "Common Device Topics",
+                  text: "Explore simple notes for graphics, audio, WiFi, printer, USB, and Bluetooth drivers.",
+                },
+                {
+                  title: "Clear Learning Approach",
+                  text: "Read educational content written without confusing technical wording.",
+                },
+              ].map((item, index) => (
+                <div key={index} className="flex gap-5">
+                  <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-full border border-blue-200 bg-white text-blue-700 shadow-[0_12px_30px_rgba(37,99,235,0.12)]">
+                    <Check size={24} />
+                  </div>
+
+                  <div>
+                    <h3 className="mb-2 text-[21px] text-[#10163A]">
+                      {item.title}
+                    </h3>
+                    <p className="max-w-[470px] text-[16px] leading-7 text-[#5b6474]">
+                      {item.text}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <a
+              href="/about"
+              aria-label="Learn more about why drivers matter"
+              className="inline-flex items-center justify-center gap-3 rounded-full bg-blue-700 px-8 py-4 text-[15px] font-semibold text-white shadow-[0_18px_35px_rgba(29,78,216,0.28)] transition-all hover:-translate-y-1 hover:bg-blue-800"
+            >
+              Learn More
+              <ArrowRight size={18} />
+            </a>
+          </div>
+
+          {/* Right Image Design */}
+          <div className="relative mx-auto min-h-[610px] w-full max-w-[690px]">
+            <div className="absolute left-[2%] top-[0px] h-[430px] w-[380px] -rotate-3 overflow-hidden rounded-[18px] border-[10px] border-white shadow-[0_25px_60px_rgba(15,23,42,0.16)]">
               <img
                 src="/why-driver-man.avif"
                 alt="Learning why software drivers matter"
@@ -211,120 +269,94 @@ const AllAboutDrivers = () => {
               />
             </div>
 
-            <div className="absolute bottom-[25px] left-[2%] z-20 w-[300px] rounded-md bg-blue-700 p-8 text-white shadow-[0_25px_55px_rgba(37,99,235,0.28)]">
-              <span className="mb-5 inline-block rounded-full bg-white/20 px-5 py-2 text-[13px]">
-                Driver Basics
-              </span>
-
-              <h3 className="mb-4 text-[34px] font-bold leading-[1.15]">
-                Learn Before You Update
-              </h3>
-
-              <p className="text-[15px] leading-7 text-white/85">
-                Understand what drivers do before changing device settings.
-              </p>
-            </div>
-          </div>
-
-          {/* Right Content */}
-          <div className="max-w-[600px]">
-            <h2 className="mb-5 text-[38px]  leading-[1.14] tracking-[-1px] text-[#10163A] md:text-[45px]">
-              Drivers Help Your <br />
-              Computer Work With <br />
-              Hardware.
-            </h2>
-
-            <p className="mb-8 text-[16px] leading-8 text-[#5b6474]">
-              Software drivers help your operating system understand connected
-              hardware. They make it easier for your computer to work with the
-              screen, speakers, printer, WiFi adapter, USB devices, storage, and
-              other important parts.
-            </p>
-
-            <div className="mb-10 space-y-4">
-              {[
-                "Learn how drivers connect hardware and your operating system.",
-                "Understand common driver topics without confusing technical words.",
-                "Explore display, sound, network, printer, USB, and storage basics.",
-              ].map((item, index) => (
-                <div key={index} className="flex items-start gap-3">
-                  <Check size={19} className="mt-1 shrink-0 text-green-600" />
-                  <p className="text-[16px] font-medium leading-7 text-[#10163A]">
-                    {item}
-                  </p>
-                </div>
-              ))}
+            <div className="absolute bottom-[20px] right-[0px] z-20 h-[350px] w-[430px] overflow-hidden rounded-[18px] border-[10px] border-white shadow-[0_25px_60px_rgba(15,23,42,0.16)]">
+              <img
+                src="/about-driver-learning.avif"
+                alt="People learning software driver topics"
+                className="h-full w-full object-cover"
+              />
             </div>
 
-            <a
-              href="/about"
-              className="inline-flex items-center justify-center gap-3 rounded-xl bg-blue-700 px-7 py-4 text-[15px] font-semibold text-white shadow-[0_18px_35px_rgba(29,78,216,0.28)] transition-all hover:-translate-y-1 hover:bg-blue-800"
-            >
-              Learn More
-              <ArrowRight size={18} />
-            </a>
+            <div className="absolute left-[54%] top-[95px] z-30 flex h-[92px] w-[92px] items-center justify-center rounded-full border border-blue-200 bg-white shadow-[0_16px_40px_rgba(37,99,235,0.16)]">
+              <div className="flex h-[66px] w-[66px] items-center justify-center rounded-full bg-blue-700 text-white">
+                <BookOpen size={28} />
+              </div>
+            </div>
+
+            <div className="absolute bottom-[45px] left-[8%] h-[240px] w-[240px] rounded-full border border-blue-200" />
+            <div className="absolute bottom-[80px] left-[13%] h-[170px] w-[170px] rounded-full border border-blue-200" />
+            <div className="absolute bottom-[115px] left-[18%] h-[100px] w-[100px] rounded-full border border-blue-200" />
+
+            <div className="absolute right-[5%] top-[20px] h-24 w-24 rounded-full bg-blue-100" />
           </div>
         </div>
       </section>
+      <CategoryOverview onAction={() => { }} />
 
       {/* Driver Categories */}
       <section
         id="category"
-        className="relative overflow-hidden bg-[#f3f6fb] px-6 py-20 font-['Poppins']"
+        className="relative overflow-hidden bg-white px-6 py-20 font-['Poppins']"
       >
-        <div className="relative z-10 mx-auto max-w-[1500px]">
-          <div className="mb-10">
-            <h2 className="text-[34px]  leading-tight text-[#10163A] md:text-[42px]">
-              Explore Driver Learning Topics
-            </h2>
-            <p className="mt-3 max-w-[650px] text-[16px] leading-7 text-[#5f6b7a]">
-              Simple educational topics to understand common software drivers in a
-              clean and easy way.
+        <div className="absolute -right-32 -top-40 h-[360px] w-[360px] rounded-full bg-[#f3f6fb]" />
+
+        <div className="relative z-10 mx-auto max-w-[1450px] text-center">
+          <div className="mb-14">
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-blue-50 px-5 py-2 text-[14px] font-semibold uppercase tracking-wide text-blue-700">
+              <BookOpen size={16} />
+              Driver Categories
             </p>
+
+            <h2 className="mx-auto max-w-[760px] text-[25px] leading-[1.25] text-[#171821] md:text-[30px]">
+              Explore Simple{" "}
+              <span className="text-blue-700">Driver Learning Topics</span>
+            </h2>
           </div>
 
-          {/* 12 Cards: 6 + 6 on large screens */}
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
+          <div className="mx-auto flex max-w-[1250px] flex-wrap justify-center gap-5">
             {driverTypes
               .flatMap((group) => group.items)
               .slice(0, 12)
-              .map((item, index) => (
-                <Link
-                  key={index}
-                  to={getLinkPath(item.title)}
-                  className="group overflow-hidden rounded-[8px] bg-white shadow-[0_10px_28px_rgba(15,23,42,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(15,23,42,0.11)]"
-                >
-                  <div className="h-[135px] w-full overflow-hidden bg-[#eaf0f8]">
-                    <img
-                      src={imageMap[item.title]}
-                      alt={item.title}
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    />
-                  </div>
+              .map((item, index) => {
+                const softColors = [
+                  "bg-blue-100 text-blue-700",
+                  "bg-sky-100 text-sky-700",
+                  "bg-indigo-100 text-indigo-700",
+                  "bg-cyan-100 text-cyan-700",
+                  "bg-violet-100 text-violet-700",
+                  "bg-emerald-100 text-emerald-700",
+                  "bg-teal-100 text-teal-700",
+                  "bg-slate-100 text-slate-700",
+                  "bg-blue-50 text-blue-700",
+                  "bg-sky-50 text-sky-700",
+                  "bg-indigo-50 text-indigo-700",
+                  "bg-cyan-50 text-cyan-700",
+                ];
 
-                  <div className="p-5">
-                    <h3 className="min-h-[45px] text-[16px] font-semibold leading-snug text-[#07152f]">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-2 text-[13px] leading-6 text-[#5d6b7c]">
-                      Learn this driver topic in simple, beginner-friendly words.
-                    </p>
-
-                    <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-medium text-blue-700">
-                      Know Details
-                      <ArrowRight size={15} />
+                return (
+                  <Link
+                    key={index}
+                    to={getLinkPath(item.title)}
+                    className={`group inline-flex items-center gap-4 rounded-full px-5 py-3 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:text-white hover:shadow-[0_16px_35px_rgba(37,99,235,0.22)] ${softColors[index % softColors.length]
+                      }`}
+                  >
+                    <span className="flex h-[46px] w-[46px] items-center justify-center rounded-full bg-white text-blue-700 transition-all duration-300 group-hover:text-blue-700">
+                      <ArrowRight size={18} />
                     </span>
-                  </div>
-                </Link>
-              ))}
+
+                    <span className="whitespace-nowrap text-[16px] font-semibold">
+                      {item.title}
+                    </span>
+                  </Link>
+                );
+              })}
           </div>
         </div>
       </section>
 
       <FAQSection />
 
-     
+
     </div>
   );
 };

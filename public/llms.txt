@@ -1,9 +1,9 @@
-# Nexevonix
+# Swift Club Learn
 
 > An educational platform dedicated to helping users understand device drivers and hardware architecture.
 
 ## Overview
-Nexevonix provides clear, human-readable information about how device drivers act as software bridges between operating systems and hardware components.
+Swift Club Learn provides clear, human-readable information about how device drivers act as software bridges between operating systems and hardware components.
 
 ## Key Sections
 - **Essential Drivers**: Chipset, Graphics, Audio, Network.
@@ -14,7 +14,7 @@ Nexevonix provides clear, human-readable information about how device drivers ac
 ## Technical Info
 - **Tech Stack**: React, Vite, Tailwind CSS.
 - **Content Focus**: Driver updates, hardware compatibility, system optimization, and troubleshooting.
-- **Primary URL**: https://nexevonix.com/
+- **Primary URL**: https://swiftclublearn.co/
 
 ## Core Values
 - Simplified technical concepts.
