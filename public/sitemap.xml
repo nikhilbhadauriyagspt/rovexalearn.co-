@@ -2,26 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Main Pages -->
   <url>
-    <loc>https://swiftclublearn.co/</loc>
+    <loc>https://civicbrightbranch.co/</loc>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://swiftclublearn.co/about</loc>
+    <loc>https://civicbrightbranch.co/about</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://swiftclublearn.co/ask</loc>
+    <loc>https://civicbrightbranch.co/ask</loc>
     <priority>0.8</priority>
   </url>
 
   
 
   <!-- Policies -->
-  <url><loc>https://swiftclublearn.co/privacy-policy</loc><priority>0.3</priority></url>
-  <url><loc>https://swiftclublearn.co/terms-of-service</loc><priority>0.3</priority></url>
-  <url><loc>https://swiftclublearn.co/cookie-policy</loc><priority>0.3</priority></url>
-  <url><loc>https://swiftclublearn.co/disclaimer</loc><priority>0.3</priority></url>
+  <url><loc>https://civicbrightbranch.co/privacy-policy</loc><priority>0.3</priority></url>
+  <url><loc>https://civicbrightbranch.co/terms-of-service</loc><priority>0.3</priority></url>
+  <url><loc>https://civicbrightbranch.co/cookie-policy</loc><priority>0.3</priority></url>
+  <url><loc>https://civicbrightbranch.co/disclaimer</loc><priority>0.3</priority></url>
 </urlset>
 
 

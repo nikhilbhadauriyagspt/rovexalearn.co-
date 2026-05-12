@@ -1,13 +1,13 @@
 import React from "react";
-import { Plus, Minus, HelpCircle } from "lucide-react";
+import { Plus, Minus } from "lucide-react";
 
 const FAQSection = () => {
   const [openIndex, setOpenIndex] = React.useState(0);
 
   const faqs = [
     {
-      title: "What does Swift Club Learn explain about drivers?",
-      text: "Swift Club Learn explains software driver topics in simple words, including how drivers help a computer work with hardware like display, sound, network, printer, USB, and Bluetooth devices.",
+      title: "What does Civic Bright Branch explain about drivers?",
+      text: "Civic Bright Branch explains software driver topics in simple words, including how drivers help a computer work with hardware like display, sound, network, printer, USB, and Bluetooth devices.",
     },
     {
       title: "Is this website for driver learning only?",
@@ -15,7 +15,7 @@ const FAQSection = () => {
     },
     {
       title: "Which driver topics can I read about here?",
-      text: "You can explore common topics such as graphics drivers, audio drivers, WiFi and network drivers, printer drivers, USB drivers, Bluetooth drivers, chipset drivers, monitor drivers, and storage drivers.",
+      text: "You can explore graphics drivers, audio drivers, WiFi and network drivers, printer drivers, USB drivers, Bluetooth drivers, chipset drivers, monitor drivers, and storage drivers.",
     },
     {
       title: "Why are drivers important for a computer?",
@@ -28,79 +28,67 @@ const FAQSection = () => {
   ];
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#f3f7ff] px-6 py-24 font-['Poppins']">
-      <div className="absolute -left-32 top-20 h-[300px] w-[300px] rounded-full bg-blue-100 blur-3xl" />
-      <div className="absolute -right-32 bottom-10 h-[340px] w-[340px] rounded-full bg-sky-100 blur-3xl" />
+    <section className="w-full overflow-hidden bg-[#f4f4f6] px-6 py-24 font-['Poppins']">
+      <div className="mx-auto grid max-w-[1250px] grid-cols-1 items-start gap-16 lg:grid-cols-[0.78fr_1.22fr]">
 
-      <div className="relative z-10 mx-auto max-w-[1200px]">
-        <div className="mb-14 text-center">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-[14px] font-semibold uppercase tracking-wide text-blue-700 shadow-sm">
-            <HelpCircle size={16} />
-            Driver FAQ
-          </p>
+        {/* Left Side */}
+        <div className="text-left">
+          <div className="mb-8 ">
+            <img
+              src="/faq.png"
+              alt="Software driver FAQ illustration"
+              className="h-[280px] w-[280px] object-contain"
+            />
+          </div>
 
-          <h2 className="text-[25px] leading-tight text-[#10163A] md:text-[30px]">
-            Simple Questions About{" "}
-            <span className="text-blue-700">Software Drivers</span>
+          <h2 className="mb-7 max-w-[420px] text-[38px] font-semibold leading-[1.18] text-[#061735] md:text-[46px]">
+            Frequently Asked Questions
           </h2>
 
-          <p className="mx-auto mt-4 max-w-[680px] text-[16px] leading-7 text-[#5f6b7a]">
-            Clear answers for users who want to understand driver basics,
-            device communication, and common computer driver topics.
+          <p className="max-w-[420px] text-[17px] leading-8 text-[#747da0]">
+            Simple answers about driver learning, device communication, and
+            common software driver topics explained in an easy format.
           </p>
         </div>
 
-        <div className="mx-auto max-w-[980px] space-y-4">
+        {/* FAQ Right Side */}
+        <div className="space-y-5">
           {faqs.map((item, index) => {
             const isOpen = openIndex === index;
 
             return (
               <div
                 key={index}
-                className={`overflow-hidden rounded-[18px] border bg-white transition-all duration-300 ${
-                  isOpen
-                    ? "border-blue-200 shadow-[0_20px_50px_rgba(37,99,235,0.14)]"
-                    : "border-white shadow-[0_14px_35px_rgba(15,23,42,0.06)]"
-                }`}
+                className="overflow-hidden rounded-[6px] bg-white shadow-[0_12px_35px_rgba(15,23,42,0.06)]"
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-6 px-6 py-6 text-left md:px-8"
+                  className="flex w-full items-center justify-between gap-6 px-7 py-6 text-left"
                 >
-                  <div className="flex items-start gap-5">
-                    <span
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[14px] font-semibold ${
-                        isOpen
-                          ? "bg-blue-700 text-white"
-                          : "bg-blue-50 text-blue-700"
-                      }`}
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+                  <h3 className="text-[21px] font-medium leading-snug text-[#061735] md:text-[22px]">
+                    {item.title}
+                  </h3>
 
-                    <h3 className="pt-2 text-[19px] leading-snug text-[#10163A] md:text-[22px]">
-                      {item.title}
-                    </h3>
-                  </div>
-
-                  <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition ${
-                      isOpen
-                        ? "bg-blue-700 text-white"
-                        : "bg-blue-50 text-blue-700"
-                    }`}
-                  >
-                    {isOpen ? <Minus size={21} /> : <Plus size={21} />}
+                  <span className="shrink-0 text-cyan-400">
+                    {isOpen ? <Minus size={22} /> : <Plus size={22} />}
                   </span>
                 </button>
 
-                {isOpen && (
-                  <div className="px-6 pb-7 md:px-8">
-                    <p className="ml-0 max-w-[780px] text-[15px] leading-7 text-[#5d6b7c] md:ml-16">
-                      {item.text}
-                    </p>
+                <div
+                  className={`grid transition-all duration-300 ease-in-out ${
+                    isOpen
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-7 pb-7">
+                      <p className="max-w-[760px] text-[16px] leading-8 text-[#747da0]">
+                        {item.text}
+                      </p>
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

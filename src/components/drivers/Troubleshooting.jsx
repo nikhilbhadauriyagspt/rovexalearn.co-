@@ -33,7 +33,7 @@ const Troubleshooting = () => {
           </h2>
 
           <p className="text-[#5b6673] text-[16px] leading-7">
-            Swift Club Learn shares easy driver information so users can understand
+            Civic Bright Branch shares easy driver information so users can understand
             how computers connect with hardware in everyday use.
           </p>
         </div>

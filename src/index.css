@@ -15,6 +15,7 @@ body {
 @theme {
   --animate-gradient-x: gradient-x 15s ease infinite;
   --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee 30s linear infinite;
 
   @keyframes gradient-x {
     0%, 100% {
@@ -35,6 +36,15 @@ body {
       transform: translateY(-20px);
     }
   }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 .glass-morphism {
@@ -47,6 +57,24 @@ body {
 
 .bento-card {
   @apply relative overflow-hidden rounded-[2.5rem] transition-all duration-700;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
 }
 
 

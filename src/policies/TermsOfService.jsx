@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { Gavel } from 'lucide-react';
 
 const TermsOfService = () => {
   useEffect(() => {
@@ -6,33 +7,44 @@ const TermsOfService = () => {
   }, []);
 
   return (
-    <div className="bg-white min-h-screen pt-32 pb-24 font-sans text-zinc-600">
-      <div className="max-w-4xl mx-auto px-6">
-        {/* Heading */}
-        <div className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-semibold text-zinc-800 leading-tight mb-4">
+    <div className="bg-white min-h-screen font-['Poppins']">
+      {/* Hero Section */}
+      <section className="relative w-full overflow-hidden bg-[#1a1a2e] pt-32 pb-24 text-white">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#4d5ef6] via-[#2b4ce0] to-[#2023d2] opacity-90" />
+        <div className="absolute -left-44 -top-52 h-[520px] w-[520px] rounded-full bg-white/5" />
+        <div className="absolute right-[10%] top-[-100px] h-[400px] w-[400px] rounded-full bg-white/5" />
+        
+        <div className="relative z-10 mx-auto max-w-[1200px] px-6 text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 mb-6 backdrop-blur-md">
+            <Gavel size={16} className="text-cyan-300" />
+            <span className="text-xs font-bold uppercase tracking-widest">Legal Framework</span>
+          </div>
+          <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-4">
             Terms of Service
           </h1>
-          <p className="text-zinc-500 text-sm">Last updated: May 7, 2026</p>
+          <p className="text-white/50 text-sm">Last updated: May 12, 2026</p>
         </div>
+      </section>
 
+      {/* Original Content Section */}
+      <div className="max-w-4xl mx-auto px-6 py-20 font-sans text-zinc-600">
         <div className="space-y-12 leading-relaxed text-[15px]">
           <section className="space-y-6">
             <h2 className="text-xl font-semibold text-zinc-800">Agreement to Our Legal Terms</h2>
             <p>
-              We are <strong>Swift Club Learn</strong> ("Company," "we," "us," or "our").
+              We are <strong>Civic Bright Branch</strong> ("Company," "we," "us," or "our").
             </p>
             <p>
-              We operate the website <a href="http://swiftclublearn.co/" className="text-[#0074d9] font-semibold hover:underline">http://swiftclublearn.co/</a> (the "Site"), as well as any other related products and services that refer or link to these legal terms (the "Legal Terms") (collectively, the "Services").
+              We operate the website <a href="http://civicbrightbranch.co/" className="text-[#0074d9] font-semibold hover:underline">http://civicbrightbranch.co/</a> (the "Site"), as well as any other related products and services that refer or link to these legal terms (the "Legal Terms") (collectively, the "Services").
             </p>
             <p>
-              Swift Club Learn was founded on the principle that hardware repairs and optimizations should be handled with the same level of precision as industrial maintenance. We recognize that modern hardware components are complex electronic systems that require specialized knowledge and calibrated tools for effective servicing.
+              Civic Bright Branch was founded on the principle that hardware repairs and optimizations should be handled with the same level of precision as industrial maintenance. We recognize that modern hardware components are complex electronic systems that require specialized knowledge and calibrated tools for effective servicing.
             </p>
             <p>
-              You can Learn More by email at <a href="mailto:info@swiftclublearn.co" className="text-[#0074d9] font-semibold hover:underline">info@swiftclublearn.co</a>.
+              You can Learn More by email at <a href="mailto:info@civicbrightbranch.co" className="text-[#0074d9] font-semibold hover:underline">info@civicbrightbranch.co</a>.
             </p>
             <p>
-              These Legal Terms constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you"), and Swift Club Learn, concerning your access to and use of the Services. You agree that by accessing the Services, you have read, understood, and agreed to be bound by all of these Legal Terms. IF YOU DO NOT AGREE WITH ALL OF THESE LEGAL TERMS, THEN YOU ARE EXPRESSLY PROHIBITED FROM USING THE SERVICES AND YOU MUST DISCONTINUE USE IMMEDIATELY.
+              These Legal Terms constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you"), and Civic Bright Branch, concerning your access to and use of the Services. You agree that by accessing the Services, you have read, understood, and agreed to be bound by all of these Legal Terms. IF YOU DO NOT AGREE WITH ALL OF THESE LEGAL TERMS, THEN YOU ARE EXPRESSLY PROHIBITED FROM USING THE SERVICES AND YOU MUST DISCONTINUE USE IMMEDIATELY.
             </p>
             <p>
               Supplemental terms and conditions or documents that may be posted on the Services from time to time are hereby expressly incorporated herein by reference. We reserve the right, in our sole discretion, to make changes or modifications to these Legal Terms at any time and for any reason. We will alert you about any changes by updating the "Last updated" date of these Legal Terms, and you waive any right to receive specific notice of each such change. It is your responsibility to periodically review these Legal Terms to stay informed of updates. You will be subject to, and will be deemed to have been made aware of and to have accepted, the changes in any revised Legal Terms by your continued use of the Services after the date such revised Legal Terms are posted.
@@ -90,7 +102,7 @@ const TermsOfService = () => {
               </ul>
               <p>solely for your personal, non-commercial use or internal business purpose.</p>
               <p>Except as set out in this section or elsewhere in our Legal Terms, no part of the Services and no Content or Marks may be copied, reproduced, aggregated, republished, uploaded, posted, publicly displayed, encoded, translated, transmitted, distributed, sold, licensed, or otherwise exploited for any commercial purpose whatsoever, without our express prior written permission.</p>
-              <p>If you wish to make any use of the Services, Content, or Marks other than as set out in this section or elsewhere in our Legal Terms, please address your request to: <a href="mailto:info@swiftclublearn.co" className="text-blue-600 font-bold hover:underline">info@swiftclublearn.co</a>. If we ever grant you the permission to post, reproduce, or publicly display any part of our Services or Content, you must identify us as the owners or licensors of the Services, Content, or Marks and ensure that any copyright or proprietary notice appears or is visible on posting, reproducing, or displaying our Content.</p>
+              <p>If you wish to make any use of the Services, Content, or Marks other than as set out in this section or elsewhere in our Legal Terms, please address your request to: <a href="mailto:info@civicbrightbranch.co" className="text-blue-600 font-bold hover:underline">info@civicbrightbranch.co</a>. If we ever grant you the permission to post, reproduce, or publicly display any part of our Services or Content, you must identify us as the owners or licensors of the Services, Content, or Marks and ensure that any copyright or proprietary notice appears or is visible on posting, reproducing, or displaying our Content.</p>
               <p>We reserve all rights not expressly granted to you in and to the Services, Content, and Marks.</p>
               <p>Any breach of these Intellectual Property Rights will constitute a material breach of our Legal Terms and your right to use our Services will terminate immediately.</p>
               <p><strong>Your submissions</strong></p>
@@ -178,7 +190,7 @@ const TermsOfService = () => {
 
             <section id="8" className="space-y-6">
               <h3 className="text-xl font-black text-zinc-900 uppercase border-b border-zinc-100 pb-4">8. PRIVACY POLICY</h3>
-              <p>We care about data privacy and security. Please review our Privacy Policy: <a href="http://swiftclublearn.co/privacy-policy" className="text-blue-600 font-bold hover:underline">http://swiftclublearn.co/privacy-policy</a>. By using the Services, you agree to be bound by our Privacy Policy, which is incorporated into these Legal Terms. Please be advised the Services are hosted in the United States. If you access the Services from any other region of the world with laws or other requirements governing personal data collection, use, or disclosure that differ from applicable laws in the United States, then through your continued use of the Services, you are transferring your data to the United States, and you expressly consent to have your data transferred to and processed in the United States.</p>
+              <p>We care about data privacy and security. Please review our Privacy Policy: <a href="http://civicbrightbranch.co/privacy-policy" className="text-blue-600 font-bold hover:underline">http://civicbrightbranch.co/privacy-policy</a>. By using the Services, you agree to be bound by our Privacy Policy, which is incorporated into these Legal Terms. Please be advised the Services are hosted in the United States. If you access the Services from any other region of the world with laws or other requirements governing personal data collection, use, or disclosure that differ from applicable laws in the United States, then through your continued use of the Services, you are transferring your data to the United States, and you expressly consent to have your data transferred to and processed in the United States.</p>
             </section>
 
             <section id="9" className="space-y-6">
@@ -210,7 +222,7 @@ const TermsOfService = () => {
 
             <section id="14" className="space-y-6">
               <h3 className="text-xl font-black text-zinc-900 uppercase border-b border-zinc-100 pb-4">14. DISCLAIMER</h3>
-              <p className="font-black text-zinc-900 uppercase text-xs tracking-widest leading-loose">THE SERVICES ARE PROVIDED ON AN AS-IS AND AS-AVAILABLE BASIS. YOU AGREE THAT YOUR USE OF THE SERVICES WILL BE AT YOUR SOLE RISK. TO THE FULLEST EXTENT PERMITTED BY LAW, WE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, IN CONNECTION WITH THE SERVICES AND YOUR USE THEREOF, INCLUDING, WITHOUT LIMITATION, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. WE MAKE NO WARRANTIES OR REPRESENTATIONS ABOUT THE ACCURACY OR COMPLETENESS OF THE SERVICES' CONTENT OR THE CONTENT OF ANY WEBSITES OR MOBILE APPLICATIONS LINKED TO THE SERVICES AND WE WILL ASSUME NO LIABILITY OR RESPONSIBILITY FOR ANY (1) ERRORS, MISTAKES, OR INACCURACIES OF CONTENT AND MATERIALS, (2) PERSONAL INJURY OR PROPERTY DAMAGE, OF ANY NATURE WHATSOEVER, RESULTING FROM YOUR ACCESS TO AND USE OF THE SERVICES, (3) ANY UNAUTHORIZED ACCESS TO OR USE OF OUR SECURE SERVERS AND/OR ANY AND ALL PERSONAL INFORMATION AND/OR FINANCIAL INFORMATION STORED THEREIN, (4) ANY INTERRUPTION OR CESSATION OF TRANSMISSION TO OR FROM THE SERVICES, (5) ANY BUGS, VIRUSES, TROJAN HORSES, OR THE LIKE WHICH MAY BE TRANSMITTED TO OR THROUGH THE SERVICES BY ANY THIRD PARTY, AND/OR (6) ANY ERRORS OR OMISSIONS IN ANY CONTENT AND MATERIALS OR FOR ANY LOSS OR DAMAGE OF ANY KIND INCURRED AS A RESULT OF THE USE OF ANY CONTENT POSTED, TRANSMITTED, OR OTHERWISE MADE AVAILABLE VIA THE SERVICES. WE DO NOT WARRANT, ENDORSE, GUARANTEE, OR ASSUME RESPONSIBILITY FOR ANY PRODUCT OR SERVICE ADVERTISED OR OFFERED BY A THIRD PARTY THROUGH THE SERVICES, ANY HYPERLINKED WEBSITE, OR ANY WEBSITE OR MOBILE APPLICATION FEATURED IN ANY BANNER OR OTHER ADVERTISING, AND WE WILL NOT BE A PARTY TO OR IN ANY WAY BE RESPONSIBLE FOR MONITORING ANY TRANSACTION BETWEEN YOU AND ANY THIRD-PARTY PROVIDERS OF PRODUCTS OR SERVICES. AS WITH THE PURCHASE OF A PRODUCT OR SERVICE THROUGH ANY MEDIUM OR IN ANY ENVIRONMENT, YOU SHOULD USE YOUR BEST JUDGMENT AND EXERCISE CAUTION WHERE APPROPRIATE.</p>
+              <p className="font-black text-zinc-900 uppercase text-xs tracking-widest leading-loose">THE SERVICES ARE PROVIDED ON AN AS-IS AND AS-AVAILABLE BASIS. YOU AGREE THAT YOUR USE OF THE SERVICES WILL BE AT YOUR SOLE RISK. TO THE FULLEST EXTENT PERMITTED BY LAW, WE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, IN CONNECTION WITH THE SERVICES AND YOUR USE THEREOF, INCLUDING, WITHOUT LIMITATION, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. WE MAKE NO WARRANTIES OR REPRESENTATIONS ABOUT THE ACCURACY OR COMPLETENESS OF THE SERVICES' CONTENT OR THE CONTENT OF ANY WEBSITES OR MOBILE APPLICATIONS LINKED TO THE SERVICES AND WE WILL ASSUME NO LIABILITY OR RESPONSIBILITY FOR ANY (1) ERRORS, MISTAKES, OR INACCURACIES OF CONTENT AND MATERIALS, (2) PERSONAL INJURY OR PROPERTY DAMAGE, OF ANY NATURE WHATSOEVER, RESULTING FROM YOUR ACCESS TO AND USE OF THE SERVICES, (3) ANY UNAUTHORIZED ACCESS TO OR USE OF OUR SECURE SERVERS AND/OR ANY AND ALL PERSONAL INFORMATION AND/OR FINANCIAL INFORMATION STORED THEREIN, (4) ANY INTERRUPTION OR CESSATION OF TRANSMISSION TO OR FROM THE SERVICES, (5) ANY BUGS, VIRUSES, TROJAN HORSES, OR THE LIKE WHICH MAY BE TRANSMITTED TO OR THROUGH THE SERVICES BY ANY THIRD PARTY, AND/OR (6) ANY ERRORS OR OMISSIONS IN ANY CONTENT AND MATERIALS OR FOR ANY LOSS OR DAMAGE OF ANY KIND INCURRED AS A RESULT OF THE USE OF ANY CONTENT POSTED, TRANSMITTED, OR OTHERWISE MADE AVAILABLE VIA THE SERVICES. WE DO NOT WARRANT, ENDORSE, GUARANTEE, OR ASSUME RESPONSIBILITY FOR ANY PRODUCT OR SERVICE ADVERTISED OR OFFERED BY A THIRD PARTY THROUGH THE SERVICES, ANY HYPERLINKED WEBSITE, OR ANY WEBSITE OR MOBILE APPLICATION FEATURED IN ANY BANNER OR OTHER ADVERTISING, AND WE WILL NOT BE A PARTY TO OR IN ANY WAY BE RESPONSIBLE FOR MONITORING ANY TRANSACTION BETWEEN YOU AND ANY THIRD-PARTY PROVIDERS OF PRODUCTS OR SERVICES. AS WITH THE PURCHASE OF A PRODUCT OR SERVICE THROUGH ANY MEDIUM OR IN ANY ENVIRONMENT, YOU SHOULD USE CAUTION AND EXERCISE BEST JUDGMENT WHERE APPROPRIATE.</p>
             </section>
 
             <section id="15" className="space-y-6">
@@ -238,16 +250,16 @@ const TermsOfService = () => {
               <p>These Legal Terms and any policies or operating rules posted by us on the Services or in respect to the Services constitute the entire agreement and understanding between you and us. Our failure to exercise or enforce any right or provision of these Legal Terms shall not operate as a waiver of such right or provision. These Legal Terms operate to the fullest extent permissible by law. We may assign any or all of our rights and obligations to others at any time. We shall not be responsible or liable for any loss, damage, delay, or failure to act caused by any cause beyond our reasonable control. If any provision or part of a provision of these Legal Terms is determined to be unlawful, void, or unenforceable, that provision or part of the provision is deemed severable from these Legal Terms and does not affect the validity and enforceability of any remaining provisions. There is no joint venture, partnership, employment or agency relationship created between you and us as a result of these Legal Terms or use of the Services. You agree that these Legal Terms will not be construed against us by virtue of having drafted them. You hereby waive any and all defenses you may have based on the electronic form of these Legal Terms and the lack of signing by the parties hereto to execute these Legal Terms.</p>
             </section>
 
-            <section id="21" className="p-10 bg-zinc-900 rounded-[2.5rem] text-white">
+            <section id="21" className="p-10 bg-blue-700 rounded-[2.5rem] text-white">
               <h3 className="text-xl font-black uppercase mb-6 ">21. Learn More</h3>
-              <p className="text-zinc-400 mb-8 text-sm uppercase tracking-widest leading-loose">
+              <p className="text-zinc-100 mb-8 text-sm uppercase tracking-widest leading-loose">
                 In order to resolve a complaint regarding the Services or to receive further information regarding use of the Services, please Learn More at:
               </p>
               <p className="text-2xl font-black mb-8">
-                <a href="mailto:info@swiftclublearn.co" className="text-white hover:text-blue-400 transition-colors underline">info@swiftclublearn.co</a>
+                <a href="mailto:info@civicbrightbranch.co" className="text-white hover:text-blue-400 transition-colors underline">info@civicbrightbranch.co</a>
               </p>
-              <p className="text-zinc-500 text-[10px] font-black uppercase tracking-[0.2em]">
-                Swift Club Learn &bull; Legal Affairs Division
+              <p className="text-zinc-100 text-[10px] font-black uppercase tracking-[0.2em]">
+                Civic Bright Branch &bull; Legal Affairs Division
               </p>
             </section>
           </div>

@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { Shield } from 'lucide-react';
 
 const PrivacyPolicy = () => {
   useEffect(() => {
@@ -6,28 +7,39 @@ const PrivacyPolicy = () => {
   }, []);
 
   return (
-    <div className="bg-white min-h-screen pt-32 pb-24 font-sans text-zinc-600">
-      <div className="max-w-4xl mx-auto px-6">
-        {/* Heading */}
-        <div className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-semibold text-zinc-800 leading-tight mb-4">
+    <div className="bg-white min-h-screen font-['Poppins']">
+      {/* Hero Section */}
+      <section className="relative w-full overflow-hidden bg-[#1a1a2e] pt-32 pb-24 text-white">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#4d5ef6] via-[#2b4ce0] to-[#2023d2] opacity-90" />
+        <div className="absolute -left-44 -top-52 h-[520px] w-[520px] rounded-full bg-white/5" />
+        <div className="absolute right-[10%] top-[-100px] h-[400px] w-[400px] rounded-full bg-white/5" />
+        
+        <div className="relative z-10 mx-auto max-w-[1200px] px-6 text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 mb-6 backdrop-blur-md">
+            <Shield size={16} className="text-cyan-300" />
+            <span className="text-xs font-bold uppercase tracking-widest">Privacy Center</span>
+          </div>
+          <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-4">
             Privacy Policy
           </h1>
-          <p className="text-zinc-500 text-sm">Last updated: May 7, 2026</p>
+          <p className="text-white/50 text-sm">Last updated: May 12, 2026</p>
         </div>
+      </section>
 
+      {/* Original Content Section */}
+      <div className="max-w-4xl mx-auto px-6 py-20 font-sans text-zinc-600">
         <div className="space-y-12 leading-relaxed text-[15px]">
           <section className="space-y-6">
             <p>
-              This Privacy Notice for <strong>Swift Club Learn</strong> ("we," "us," or "our"), describes how and why we might access, collect, store, use, and/or share ("process") your personal information when you use our services ("Services"), including when you:
+              This Privacy Notice for <strong>Civic Bright Branch</strong> ("we," "us," or "our"), describes how and why we might access, collect, store, use, and/or share ("process") your personal information when you use our services ("Services"), including when you:
             </p>
             <ul className="list-disc pl-6 space-y-4">
-              <li>Visit our website at <a href="http://swiftclublearn.co/" className="text-[#0074d9] font-semibold hover:underline">http://swiftclublearn.co/</a> or any website of ours that links to this Privacy Notice</li>
-              <li>Use Swift Club Learn. At Swift Club Learn, we focus on technical accuracy and timely service. Our business is built on providing diagnostic clarity and performing repairs that aim to extend the lifecycle of your hardware components. We serve our clients with a commitment to maintaining standard operating procedures.</li>
+              <li>Visit our website at <a href="http://civicbrightbranch.co/" className="text-[#0074d9] font-semibold hover:underline">http://civicbrightbranch.co/</a> or any website of ours that links to this Privacy Notice</li>
+              <li>Use Civic Bright Branch. At Civic Bright Branch, we focus on technical accuracy and timely service. Our business is built on providing diagnostic clarity and performing repairs that aim to extend the lifecycle of your hardware components. We serve our clients with a commitment to maintaining standard operating procedures.</li>
               <li>Engage with us in other related ways, including any marketing or events</li>
             </ul>
             <p>
-              Questions or concerns? Reading this Privacy Notice will help you understand your privacy rights and choices. We are responsible for making decisions about how your personal information is processed. If you do not agree with our policies and practices, please do not use our Services. If you still have any questions or concerns, please Learn More at <a href="mailto:info@swiftclublearn.co" className="text-[#0074d9] font-semibold hover:underline">info@swiftclublearn.co</a>.
+              Questions or concerns? Reading this Privacy Notice will help you understand your privacy rights and choices. We are responsible for making decisions about how your personal information is processed. If you do not agree with our policies and practices, please do not use our Services. If you still have any questions or concerns, please Learn More at <a href="mailto:info@civicbrightbranch.co" className="text-[#0074d9] font-semibold hover:underline">info@civicbrightbranch.co</a>.
             </p>
           </section>
 
@@ -157,7 +169,7 @@ const PrivacyPolicy = () => {
             <section id="9" className="space-y-6">
               <h3 className="text-xl font-semibold text-zinc-800 border-b border-zinc-100 pb-4">9. WHAT ARE YOUR PRIVACY RIGHTS?</h3>
               <p><em>In Short: Depending on your state of residence in the US or in some regions, such as Canada, you have rights that allow you greater access to and control over your personal information.</em></p>
-              <p>In some regions (like Canada), you have certain rights under applicable data protection laws. These may include the right (i) to request access and obtain a copy of your personal information, (ii) to request rectification or erasure; (iii) to restrict the processing of your personal information; (iv) if applicable, to data portability; and (v) not to be subject to automated decision-making. You can make such a request by contacting us at <a href="mailto:info@swiftclublearn.co" className="text-[#0074d9] font-semibold hover:underline">info@swiftclublearn.co</a>.</p>
+              <p>In some regions (like Canada), you have certain rights under applicable data protection laws. These may include the right (i) to request access and obtain a copy of your personal information, (ii) to request rectification or erasure; (iii) to restrict the processing of your personal information; (iv) if applicable, to data portability; and (v) not to be subject to automated decision-making. You can make such a request by contacting us at <a href="mailto:info@civicbrightbranch.co" className="text-[#0074d9] font-semibold hover:underline">info@civicbrightbranch.co</a>.</p>
             </section>
 
             {/* Section 10 */}
@@ -210,7 +222,7 @@ const PrivacyPolicy = () => {
                 </table>
               </div>
 
-              <p><strong>Your Rights:</strong> You have rights under certain US state data protection laws including the right to know, access, correct, delete, and obtain a copy of your personal data. To exercise these rights, Learn More at <a href="mailto:info@swiftclublearn.co" className="text-[#0074d9] font-semibold hover:underline">info@swiftclublearn.co</a>.</p>
+              <p><strong>Your Rights:</strong> You have rights under certain US state data protection laws including the right to know, access, correct, delete, and obtain a copy of your personal data. To exercise these rights, Learn More at <a href="mailto:info@civicbrightbranch.co" className="text-[#0074d9] font-semibold hover:underline">info@civicbrightbranch.co</a>.</p>
             </section>
 
             {/* Section 12 */}
@@ -221,16 +233,16 @@ const PrivacyPolicy = () => {
             </section>
 
             {/* Section 13 */}
-            <section id="13" className="p-10 bg-zinc-900 rounded-3xl text-white">
+            <section id="13" className="p-10 bg-blue-700 rounded-3xl text-white">
               <h3 className="text-xl font-semibold mb-6">13. HOW CAN YOU LEARN MORE ABOUT THIS NOTICE?</h3>
-              <p className="text-zinc-400 mb-4 text-sm leading-loose">
+              <p className="text-zinc-100 mb-4 text-sm leading-loose">
                 If you have questions or comments about this notice, you may email us at:
               </p>
               <p className="text-2xl font-semibold mb-8">
-                <a href="mailto:info@swiftclublearn.co" className="text-white hover:text-blue-400 transition-colors underline">info@swiftclublearn.co</a>
+                <a href="mailto:info@civicbrightbranch.co" className="text-white hover:text-blue-400 transition-colors underline">info@civicbrightbranch.co</a>
               </p>
-              <p className="text-zinc-500 text-[10px] font-medium uppercase tracking-[0.2em]">
-                Swift Club Learn &bull; Intelligence Center
+              <p className="text-zinc-100 text-[10px] font-medium uppercase tracking-[0.2em]">
+                Civic Bright Branch &bull; Intelligence Center
               </p>
             </section>
 
