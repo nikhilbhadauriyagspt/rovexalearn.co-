@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://civicbrightbranch.co/sitemap.xml
+Sitemap: https://nexleartown.co/sitemap.xml
 
 

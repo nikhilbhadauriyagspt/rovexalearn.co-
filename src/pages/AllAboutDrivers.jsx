@@ -4,6 +4,7 @@ import Troubleshooting from '../components/drivers/Troubleshooting';
 import FeatureBanners from '../components/FeatureBanners';
 
 import FAQSection from '../components/drivers/FAQSection';
+import CTASection from '../components/CTASection';
 import { blogPosts } from '../blogData';
 import {
   ArrowUpRight,
@@ -193,41 +194,77 @@ const AllAboutDrivers = () => {
     return `/drivers/${lowerTitle.split(' ')[0]}`;
   };
 
+  const getCategoryIcon = (title) => {
+    const lowerTitle = title.toLowerCase();
+    if (lowerTitle.includes('chipset')) return Cpu;
+    if (lowerTitle.includes('graphics')) return Monitor;
+    if (lowerTitle.includes('audio')) return Volume2;
+    if (lowerTitle.includes('network')) return Wifi;
+    if (lowerTitle.includes('storage')) return HardDrive;
+    if (lowerTitle.includes('usb')) return Usb;
+    if (lowerTitle.includes('bluetooth')) return Bluetooth;
+    if (lowerTitle.includes('keyboard')) return Keyboard;
+    if (lowerTitle.includes('printer')) return Printer;
+    if (lowerTitle.includes('scanner')) return ScanLine;
+    if (lowerTitle.includes('webcam')) return Webcam;
+    if (lowerTitle.includes('monitor')) return Monitor;
+    if (lowerTitle.includes('bios')) return Settings;
+    if (lowerTitle.includes('security')) return ShieldCheck;
+    if (lowerTitle.includes('power')) return Zap;
+    if (lowerTitle.includes('display')) return Monitor;
+    return ArrowRight;
+  };
+
   return (
     <div className="bg-white font-['Poppins']">
       <AboutSection />
 
       {/* Why Drivers Matter */}
-      <section className="w-full overflow-hidden bg-white px-6 py-24 font-['Poppins']">
-        <div className="mx-auto grid max-w-[1250px] grid-cols-1 items-center gap-20 lg:grid-cols-2">
+      <section className="relative w-full overflow-hidden bg-white px-6 py-24 font-['Poppins'] lg:py-28">
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-20 lg:grid-cols-2">
 
-          {/* Left Image */}
-          <div className="relative flex justify-center lg:justify-start">
-            <img
-              src="/why-driver-man.avif"
-              alt="Software driver learning illustration"
-              className="w-full max-w-[570px] object-contain"
-            />
-          </div>
+          {/* LEFT CONTENT */}
+          <div className="max-w-[650px]">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="flex h-[12px] w-[30px] items-center rounded-full bg-blue-600 p-[2px]">
+                <span className="h-2 w-2 rounded-full bg-white" />
+              </span>
+              <span className="text-[14px] font-medium uppercase tracking-wide text-blue-600">
+                Why Drivers Matter
+              </span>
+            </div>
 
-          {/* Right Content */}
-          <div className="max-w-[620px]">
-            <h2 className="mb-8 text-[34px] font-semibold leading-[1.25] tracking-[-0.5px] text-[#061735] md:text-[42px]">
+            <h2 className="mb-7 text-[34px] font-semibold leading-[1.22] tracking-[-0.5px] text-[#061735] md:text-[42px]">
               Why Software Drivers Are Important For Every Device.
             </h2>
 
-            <p className="mb-6 text-[16px] leading-8 text-[#6b7596]">
+            <p className="mb-5 text-[16px] leading-8 text-[#475467]">
               Software drivers work like a communication layer between your computer
               and the hardware connected to it. They help the operating system
               understand how to use devices such as displays, speakers, printers,
               USB ports, wireless adapters, and other components.
             </p>
 
-            <p className="text-[16px] leading-8 text-[#6b7596]">
-              Civic Bright Branch explains these topics in a simple educational way, so
-              users can understand the role of different drivers without confusing
-              technical language or service-based claims.
+            <p className="mb-9 text-[16px] leading-8 text-[#475467]">
+              Nexlear Town explains these topics in a simple educational
+              way, so users can understand the role of different drivers without
+              confusing technical language or service-based claims.
             </p>
+          </div>
+
+          {/* RIGHT IMAGE */}
+          <div className="relative flex justify-center lg:justify-end">
+            <div className="absolute left-20 top-16 h-[350px] w-[350px] rounded-full border-[48px] border-blue-700" />
+
+            <div className="relative z-10">
+              <img
+                src="/why-driver-man.avif"
+                alt="Software driver learning illustration"
+                className="h-[460px] w-[350px] border-[8px] border-white bg-white shadow-[0_22px_55px_rgba(15,23,42,0.16)] object-cover"
+              />
+
+
+            </div>
           </div>
         </div>
       </section>
@@ -238,63 +275,51 @@ const AllAboutDrivers = () => {
       {/* Driver Categories */}
       <section
         id="category"
-        className="relative overflow-hidden bg-white px-6 py-24 font-['Poppins']"
+        className="relative overflow-hidden bg-[#0b0b1d] px-6 py-24 font-['Poppins']"
       >
-        <div className="absolute -left-32 top-20 h-[320px] w-[320px] rounded-full bg-blue-50" />
-        <div className="absolute -right-36 -top-36 h-[380px] w-[380px] rounded-full bg-cyan-50" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.25),transparent_48%)]" />
 
         <div className="relative z-10 mx-auto max-w-[1250px]">
-          <div className="mb-16 text-center">
-            <p className="mb-4 inline-flex items-center gap-2 text-[14px] font-semibold uppercase tracking-wide text-cyan-500">
+          <div className="mb-20 text-center">
+            <p className="mb-5 inline-flex items-center gap-2 text-[14px] font-semibold uppercase tracking-wide text-blue-500">
               <BookOpen size={17} />
               Driver Categories
             </p>
 
-            <h2 className="mx-auto max-w-[760px] text-[32px] font-semibold leading-[1.2] text-[#061735] md:text-[42px]">
-              Browse Driver Topics in a Simple Learning Format
+            <h2 className="mx-auto max-w-[760px] text-[34px] font-semibold leading-[1.2] text-white md:text-[42px]">
+              Explore Essential Software Driver Learning Modules
             </h2>
 
-            <p className="mx-auto mt-5 max-w-[650px] text-[16px] leading-8 text-[#747da0]">
+            <p className="mx-auto mt-5 max-w-[650px] text-[16px] leading-8 text-white/65">
               Explore common driver areas and understand how different parts of a
               computer communicate with connected hardware.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
             {driverTypes
               .flatMap((group) => group.items)
               .slice(0, 12)
               .map((item, index) => {
-                const softColors = [
-                  "bg-blue-50 text-blue-700",
-                  "bg-sky-50 text-sky-700",
-                  "bg-indigo-50 text-indigo-700",
-                  "bg-cyan-50 text-cyan-700",
-                  "bg-violet-50 text-violet-700",
-                  "bg-emerald-50 text-emerald-700",
-                ];
+                const Icon = getCategoryIcon(item.title);
 
                 return (
                   <Link
                     key={index}
                     to={getLinkPath(item.title)}
-                    className="group flex min-h-[96px] items-center gap-4 rounded-[22px] border border-slate-100 bg-white p-5 shadow-[0_18px_45px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_24px_60px_rgba(37,99,235,0.14)]"
+                    className="group relative flex min-h-[150px] flex-col items-center justify-center rounded-[10px] border border-white/15 bg-white/[0.04] px-5 pt-12 pb-7 text-center transition-all duration-500 hover:-translate-y-2 hover:border-blue-500/80 hover:bg-blue-600 hover:shadow-[0_24px_70px_rgba(37,99,235,0.28)]"
                   >
-                    <span
-                      className={`flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-2xl transition-all duration-300 group-hover:bg-blue-700 group-hover:text-white ${softColors[index % softColors.length]
-                        }`}
-                    >
-                      <ArrowRight size={19} />
+                    <span className="absolute -top-8 z-10 flex h-20 w-20 items-center justify-center rounded-full bg-[#071735] text-blue-400 ring-1 ring-blue-500/30 transition-all duration-500 group-hover:bg-white group-hover:text-blue-600 group-hover:shadow-[0_15px_35px_rgba(255,255,255,0.18)]">
+                      <Icon size={30} strokeWidth={1.7} />
                     </span>
 
-                    <div className="text-left">
-                      <h3 className="text-[16px] font-semibold text-[#061735] transition group-hover:text-blue-700">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 text-[13px] leading-6 text-[#747da0]">
-                        Simple learning topic
-                      </p>
-                    </div>
+                    <h3 className="mt-5 text-[17px] font-semibold leading-6 text-white">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-3 text-[13px] leading-6 text-white/60 transition group-hover:text-white/85 line-clamp-2">
+                      {item.content}
+                    </p>
                   </Link>
                 );
               })}
@@ -304,7 +329,7 @@ const AllAboutDrivers = () => {
 
       <FAQSection />
 
-
+      <CTASection />
     </div>
   );
 };

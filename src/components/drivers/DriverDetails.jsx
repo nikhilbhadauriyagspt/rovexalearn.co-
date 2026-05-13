@@ -44,7 +44,7 @@ const DriverDetails = ({ title, subheading, content, items, dark = false }) => {
 
               <div className="grid sm:grid-cols-2 gap-8 pt-8 border-t border-zinc-200/10">
                 <div>
-                  <h4 className={`text-[10px] font-black  tracking-widest mb-4 ${dark ? 'text-blue-400' : 'text-blue-600'}`}>Core Features</h4>
+                  <h3 className={`text-[10px] font-black  tracking-widest mb-4 ${dark ? 'text-blue-400' : 'text-blue-600'}`}>Core Features</h3>
                   <ul className="space-y-3">
                     {item.why.map((feature, i) => (
                       <li key={i} className="flex items-center gap-2 text-[11px] font-bold  tracking-wide opacity-80">
@@ -55,7 +55,7 @@ const DriverDetails = ({ title, subheading, content, items, dark = false }) => {
                   </ul>
                 </div>
                 <div>
-                  <h4 className={`text-[10px] font-black  tracking-widest mb-4 ${dark ? 'text-red-400' : 'text-red-600'}`}>Failure Signs</h4>
+                  <h3 className={`text-[10px] font-black  tracking-widest mb-4 ${dark ? 'text-red-400' : 'text-red-600'}`}>Failure Signs</h3>
                   <ul className="space-y-3">
                     {item.signs.map((sign, i) => (
                       <li key={i} className="flex items-center gap-2 text-[11px] font-bold  tracking-wide opacity-80">

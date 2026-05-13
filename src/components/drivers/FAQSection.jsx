@@ -1,13 +1,13 @@
 import React from "react";
-import { Plus, Minus } from "lucide-react";
+import { Plus, Minus, HelpCircle } from "lucide-react";
 
 const FAQSection = () => {
   const [openIndex, setOpenIndex] = React.useState(0);
 
   const faqs = [
     {
-      title: "What does Civic Bright Branch explain about drivers?",
-      text: "Civic Bright Branch explains software driver topics in simple words, including how drivers help a computer work with hardware like display, sound, network, printer, USB, and Bluetooth devices.",
+      title: "What does Nexlear Town explain about drivers?",
+      text: "Nexlear Town explains software driver topics in simple words, including how drivers help a computer work with hardware like display, sound, network, printer, USB, and Bluetooth devices.",
     },
     {
       title: "Is this website for driver learning only?",
@@ -28,49 +28,92 @@ const FAQSection = () => {
   ];
 
   return (
-    <section className="w-full overflow-hidden bg-[#f4f4f6] px-6 py-24 font-['Poppins']">
-      <div className="mx-auto grid max-w-[1250px] grid-cols-1 items-start gap-16 lg:grid-cols-[0.78fr_1.22fr]">
+    <section className="relative w-full overflow-hidden bg-[#f4f8ff] px-6 py-24 font-['Poppins'] lg:py-28">
+      <div className="absolute -left-24 top-20 h-[260px] w-[260px] rounded-full bg-blue-100" />
+      <div className="absolute -right-24 bottom-10 h-[320px] w-[320px] rounded-full bg-cyan-100/70" />
 
-        {/* Left Side */}
-        <div className="text-left">
-          <div className="mb-8 ">
-            <img
-              src="/faq.png"
-              alt="Software driver FAQ illustration"
-              className="h-[280px] w-[280px] object-contain"
-            />
+      <div className="relative z-10 mx-auto grid max-w-[1250px] grid-cols-1 items-stretch gap-14 lg:grid-cols-2">
+        {/* LEFT */}
+        <div className="flex flex-col h-full rounded-[34px] bg-white p-8 shadow-[0_24px_70px_rgba(15,23,42,0.07)] md:p-10">
+          <div className="mb-8 flex h-20 w-20 items-center justify-center rounded-[24px] bg-blue-600 text-white">
+            <HelpCircle size={38} />
           </div>
 
-          <h2 className="mb-7 max-w-[420px] text-[38px] font-semibold leading-[1.18] text-[#061735] md:text-[46px]">
+          <p className="mb-4 text-[14px] font-semibold uppercase tracking-wide text-blue-600">
+            Common Questions
+          </p>
+
+          <h2 className="mb-6 max-w-[470px] text-[34px] font-semibold leading-[1.18] text-[#061735] md:text-[44px]">
             Frequently Asked Questions
           </h2>
 
-          <p className="max-w-[420px] text-[17px] leading-8 text-[#747da0]">
+          <p className="mb-10 max-w-[480px] text-[16px] leading-8 text-[#525d7a]">
             Simple answers about driver learning, device communication, and
             common software driver topics explained in an easy format.
           </p>
+
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              "Driver Basics",
+              "Software Bridge",
+              "Educational Only",
+              "Easy Language",
+              "Device Behavior",
+              "Device Learning",
+            ].map((tag, i) => (
+              <div
+                key={i}
+                className="flex items-center gap-2 rounded-xl bg-[#f4f8ff] px-4 py-3 text-[13px] font-semibold text-[#061735] border border-blue-50"
+              >
+                <div className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+                {tag}
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* FAQ Right Side */}
-        <div className="space-y-5">
+        {/* RIGHT FAQ */}
+        <div className="space-y-4">
           {faqs.map((item, index) => {
             const isOpen = openIndex === index;
 
             return (
               <div
                 key={index}
-                className="overflow-hidden rounded-[6px] bg-white shadow-[0_12px_35px_rgba(15,23,42,0.06)]"
+                className={`overflow-hidden rounded-[22px] border bg-white transition-all duration-300 ${
+                  isOpen
+                    ? "border-blue-200 shadow-[0_22px_55px_rgba(37,99,235,0.12)]"
+                    : "border-slate-100 shadow-[0_12px_35px_rgba(15,23,42,0.04)]"
+                }`}
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex w-full items-center justify-between gap-6 px-7 py-6 text-left"
+                  className="flex w-full items-center justify-between gap-5 px-6 py-6 text-left md:px-8"
                 >
-                  <h3 className="text-[21px] font-medium leading-snug text-[#061735] md:text-[22px]">
-                    {item.title}
-                  </h3>
+                  <span className="flex items-center gap-4">
+                    <span
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[15px] font-semibold transition ${
+                        isOpen
+                          ? "bg-blue-600 text-white"
+                          : "bg-blue-50 text-blue-600"
+                      }`}
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
 
-                  <span className="shrink-0 text-cyan-400">
-                    {isOpen ? <Minus size={22} /> : <Plus size={22} />}
+                    <h3 className="text-[18px] font-semibold leading-snug text-[#061735] md:text-[20px]">
+                      {item.title}
+                    </h3>
+                  </span>
+
+                  <span
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition ${
+                      isOpen
+                        ? "bg-blue-600 text-white"
+                        : "bg-[#f3f6fb] text-blue-600"
+                    }`}
+                  >
+                    {isOpen ? <Minus size={20} /> : <Plus size={20} />}
                   </span>
                 </button>
 
@@ -82,8 +125,8 @@ const FAQSection = () => {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="px-7 pb-7">
-                      <p className="max-w-[760px] text-[16px] leading-8 text-[#747da0]">
+                    <div className="border-t border-slate-100 px-6 pb-7 pt-5 md:px-8">
+                      <p className="max-w-[780px] text-[15px] leading-8 text-[#525d7a]">
                         {item.text}
                       </p>
                     </div>

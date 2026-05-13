@@ -9,20 +9,24 @@ const TermsOfService = () => {
   return (
     <div className="bg-white min-h-screen font-['Poppins']">
       {/* Hero Section */}
-      <section className="relative w-full overflow-hidden bg-[#1a1a2e] pt-32 pb-24 text-white">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#4d5ef6] via-[#2b4ce0] to-[#2023d2] opacity-90" />
-        <div className="absolute -left-44 -top-52 h-[520px] w-[520px] rounded-full bg-white/5" />
-        <div className="absolute right-[10%] top-[-100px] h-[400px] w-[400px] rounded-full bg-white/5" />
-        
-        <div className="relative z-10 mx-auto max-w-[1200px] px-6 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 mb-6 backdrop-blur-md">
-            <Gavel size={16} className="text-cyan-300" />
-            <span className="text-xs font-bold uppercase tracking-widest">Legal Framework</span>
+      <section className="relative overflow-hidden bg-[#f4f8ff] px-6 pb-24 pt-24 lg:pb-28 lg:pt-32">
+        <div className="absolute left-[-140px] top-20 h-[320px] w-[320px] rounded-full bg-blue-100" />
+        <div className="absolute right-[-120px] bottom-[-120px] h-[340px] w-[340px] rounded-full bg-cyan-100/70" />
+        <div className="absolute top-10 right-10 h-[220px] w-[220px] rounded-full border-[35px] border-blue-600/5" />
+
+        <div className="relative z-10 mx-auto max-w-[1250px] text-center">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-blue-100 px-5 py-2 text-[13px] font-semibold uppercase tracking-wide text-blue-700">
+            <Gavel size={16} />
+            Legal Framework
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-4">
-            Terms of Service
+
+          <h1 className="mx-auto max-w-[800px] text-[40px] font-semibold leading-[1.12] tracking-[-0.5px] text-[#061735] md:text-[56px]">
+            Terms of <span className="text-blue-600">Service</span>
           </h1>
-          <p className="text-white/50 text-sm">Last updated: May 12, 2026</p>
+
+          <p className="mt-8 text-[15px] font-medium text-[#475467]">
+            Last updated: May 12, 2026
+          </p>
         </div>
       </section>
 
@@ -32,19 +36,19 @@ const TermsOfService = () => {
           <section className="space-y-6">
             <h2 className="text-xl font-semibold text-zinc-800">Agreement to Our Legal Terms</h2>
             <p>
-              We are <strong>Civic Bright Branch</strong> ("Company," "we," "us," or "our").
+              We are <strong>Nexlear Town</strong> ("Company," "we," "us," or "our").
             </p>
             <p>
-              We operate the website <a href="http://civicbrightbranch.co/" className="text-[#0074d9] font-semibold hover:underline">http://civicbrightbranch.co/</a> (the "Site"), as well as any other related products and services that refer or link to these legal terms (the "Legal Terms") (collectively, the "Services").
+              We operate the website <a href="http://nexleartown.co/" className="text-[#0074d9] font-semibold hover:underline">http://nexleartown.co/</a> (the "Site"), as well as any other related products and services that refer or link to these legal terms (the "Legal Terms") (collectively, the "Services").
             </p>
             <p>
-              Civic Bright Branch was founded on the principle that hardware repairs and optimizations should be handled with the same level of precision as industrial maintenance. We recognize that modern hardware components are complex electronic systems that require specialized knowledge and calibrated tools for effective servicing.
+              Nexlear Town was founded on the principle that hardware repairs and optimizations should be handled with the same level of precision as industrial maintenance. We recognize that modern hardware components are complex electronic systems that require specialized knowledge and calibrated tools for effective servicing.
             </p>
             <p>
-              You can Learn More by email at <a href="mailto:info@civicbrightbranch.co" className="text-[#0074d9] font-semibold hover:underline">info@civicbrightbranch.co</a>.
+              You can Learn More by email at <a href="mailto:info@nexleartown.co" className="text-[#0074d9] font-semibold hover:underline">info@nexleartown.co</a>.
             </p>
             <p>
-              These Legal Terms constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you"), and Civic Bright Branch, concerning your access to and use of the Services. You agree that by accessing the Services, you have read, understood, and agreed to be bound by all of these Legal Terms. IF YOU DO NOT AGREE WITH ALL OF THESE LEGAL TERMS, THEN YOU ARE EXPRESSLY PROHIBITED FROM USING THE SERVICES AND YOU MUST DISCONTINUE USE IMMEDIATELY.
+              These Legal Terms constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you"), and Nexlear Town, concerning your access to and use of the Services. You agree that by accessing the Services, you have read, understood, and agreed to be bound by all of these Legal Terms. IF YOU DO NOT AGREE WITH ALL OF THESE LEGAL TERMS, THEN YOU ARE EXPRESSLY PROHIBITED FROM USING THE SERVICES AND YOU MUST DISCONTINUE USE IMMEDIATELY.
             </p>
             <p>
               Supplemental terms and conditions or documents that may be posted on the Services from time to time are hereby expressly incorporated herein by reference. We reserve the right, in our sole discretion, to make changes or modifications to these Legal Terms at any time and for any reason. We will alert you about any changes by updating the "Last updated" date of these Legal Terms, and you waive any right to receive specific notice of each such change. It is your responsibility to periodically review these Legal Terms to stay informed of updates. You will be subject to, and will be deemed to have been made aware of and to have accepted, the changes in any revised Legal Terms by your continued use of the Services after the date such revised Legal Terms are posted.
@@ -102,7 +106,7 @@ const TermsOfService = () => {
               </ul>
               <p>solely for your personal, non-commercial use or internal business purpose.</p>
               <p>Except as set out in this section or elsewhere in our Legal Terms, no part of the Services and no Content or Marks may be copied, reproduced, aggregated, republished, uploaded, posted, publicly displayed, encoded, translated, transmitted, distributed, sold, licensed, or otherwise exploited for any commercial purpose whatsoever, without our express prior written permission.</p>
-              <p>If you wish to make any use of the Services, Content, or Marks other than as set out in this section or elsewhere in our Legal Terms, please address your request to: <a href="mailto:info@civicbrightbranch.co" className="text-blue-600 font-bold hover:underline">info@civicbrightbranch.co</a>. If we ever grant you the permission to post, reproduce, or publicly display any part of our Services or Content, you must identify us as the owners or licensors of the Services, Content, or Marks and ensure that any copyright or proprietary notice appears or is visible on posting, reproducing, or displaying our Content.</p>
+              <p>If you wish to make any use of the Services, Content, or Marks other than as set out in this section or elsewhere in our Legal Terms, please address your request to: <a href="mailto:info@nexleartown.co" className="text-blue-600 font-bold hover:underline">info@nexleartown.co</a>. If we ever grant you the permission to post, reproduce, or publicly display any part of our Services or Content, you must identify us as the owners or licensors of the Services, Content, or Marks and ensure that any copyright or proprietary notice appears or is visible on posting, reproducing, or displaying our Content.</p>
               <p>We reserve all rights not expressly granted to you in and to the Services, Content, and Marks.</p>
               <p>Any breach of these Intellectual Property Rights will constitute a material breach of our Legal Terms and your right to use our Services will terminate immediately.</p>
               <p><strong>Your submissions</strong></p>
@@ -190,7 +194,7 @@ const TermsOfService = () => {
 
             <section id="8" className="space-y-6">
               <h3 className="text-xl font-black text-zinc-900 uppercase border-b border-zinc-100 pb-4">8. PRIVACY POLICY</h3>
-              <p>We care about data privacy and security. Please review our Privacy Policy: <a href="http://civicbrightbranch.co/privacy-policy" className="text-blue-600 font-bold hover:underline">http://civicbrightbranch.co/privacy-policy</a>. By using the Services, you agree to be bound by our Privacy Policy, which is incorporated into these Legal Terms. Please be advised the Services are hosted in the United States. If you access the Services from any other region of the world with laws or other requirements governing personal data collection, use, or disclosure that differ from applicable laws in the United States, then through your continued use of the Services, you are transferring your data to the United States, and you expressly consent to have your data transferred to and processed in the United States.</p>
+              <p>We care about data privacy and security. Please review our Privacy Policy: <a href="http://nexleartown.co/privacy-policy" className="text-blue-600 font-bold hover:underline">http://nexleartown.co/privacy-policy</a>. By using the Services, you agree to be bound by our Privacy Policy, which is incorporated into these Legal Terms. Please be advised the Services are hosted in the United States. If you access the Services from any other region of the world with laws or other requirements governing personal data collection, use, or disclosure that differ from applicable laws in the United States, then through your continued use of the Services, you are transferring your data to the United States, and you expressly consent to have your data transferred to and processed in the United States.</p>
             </section>
 
             <section id="9" className="space-y-6">
@@ -250,16 +254,16 @@ const TermsOfService = () => {
               <p>These Legal Terms and any policies or operating rules posted by us on the Services or in respect to the Services constitute the entire agreement and understanding between you and us. Our failure to exercise or enforce any right or provision of these Legal Terms shall not operate as a waiver of such right or provision. These Legal Terms operate to the fullest extent permissible by law. We may assign any or all of our rights and obligations to others at any time. We shall not be responsible or liable for any loss, damage, delay, or failure to act caused by any cause beyond our reasonable control. If any provision or part of a provision of these Legal Terms is determined to be unlawful, void, or unenforceable, that provision or part of the provision is deemed severable from these Legal Terms and does not affect the validity and enforceability of any remaining provisions. There is no joint venture, partnership, employment or agency relationship created between you and us as a result of these Legal Terms or use of the Services. You agree that these Legal Terms will not be construed against us by virtue of having drafted them. You hereby waive any and all defenses you may have based on the electronic form of these Legal Terms and the lack of signing by the parties hereto to execute these Legal Terms.</p>
             </section>
 
-            <section id="21" className="p-10 bg-blue-700 rounded-[2.5rem] text-white">
+            <section id="21" className="p-10 bg-blue-100 rounded-[2.5rem] text-black">
               <h3 className="text-xl font-black uppercase mb-6 ">21. Learn More</h3>
-              <p className="text-zinc-100 mb-8 text-sm uppercase tracking-widest leading-loose">
+              <p className=" mb-8 text-sm uppercase tracking-widest leading-loose">
                 In order to resolve a complaint regarding the Services or to receive further information regarding use of the Services, please Learn More at:
               </p>
               <p className="text-2xl font-black mb-8">
-                <a href="mailto:info@civicbrightbranch.co" className="text-white hover:text-blue-400 transition-colors underline">info@civicbrightbranch.co</a>
+                <a href="mailto:info@nexleartown.co" className="text-black hover:text-blue-400 transition-colors underline">info@nexleartown.co</a>
               </p>
-              <p className="text-zinc-100 text-[10px] font-black uppercase tracking-[0.2em]">
-                Civic Bright Branch &bull; Legal Affairs Division
+              <p className=" text-[10px] font-black uppercase tracking-[0.2em]">
+                Nexlear Town &bull; Legal Affairs Division
               </p>
             </section>
           </div>

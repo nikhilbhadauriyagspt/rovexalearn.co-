@@ -7,6 +7,7 @@ import {
   Volume2,
   Cpu,
   Usb,
+  ArrowRight,
 } from "lucide-react";
 
 const CategoryOverview = () => {
@@ -54,30 +55,51 @@ const CategoryOverview = () => {
       id="category"
       className="w-full overflow-hidden bg-white px-6 py-24 font-['Poppins']"
     >
-      <div className="mx-auto max-w-[1250px]">
+      <div className="mx-auto max-w-[1280px]">
         <div className="mb-20 text-center">
-          <h2 className="text-[32px] font-semibold leading-[1.2] text-[#061735] md:text-[42px]">
+          <div className="mb-4 flex items-center justify-center gap-3">
+            <span className="flex h-[12px] w-[30px] items-center rounded-full bg-blue-600 p-[2px]">
+              <span className="h-2 w-2 rounded-full bg-white" />
+            </span>
+            <span className="text-[14px] font-medium uppercase tracking-wide text-blue-600">
+              Driver Topics
+            </span>
+          </div>
+
+          <h2 className="text-[34px] font-semibold leading-[1.2] text-[#061735] md:text-[42px]">
             Explore Software Driver Topics
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-x-14 gap-y-20 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 items-start gap-y-16 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item, index) => {
             const Icon = item.icon;
 
             return (
-              <Link to={item.path} key={index} className="text-center group block">
-                <div className="mb-8 flex justify-center">
-                  <Icon size={56} strokeWidth={1.7} className="text-cyan-400 transition-transform duration-300 group-hover:scale-110" />
+              <Link
+                to={item.path}
+                key={index}
+                className="group relative block px-6 text-center"
+              >
+                <div className="relative mx-auto mb-8 flex h-[150px] w-[150px] items-center justify-center rounded-full border border-dashed border-blue-400/70 bg-white transition duration-300 group-hover:border-blue-600">
+                  <div className="flex h-[118px] w-[118px] items-center justify-center rounded-full bg-[#f2f6ff] transition duration-300 group-hover:bg-blue-600">
+                    <Icon
+                      size={50}
+                      strokeWidth={1.7}
+                      className="text-blue-600 transition duration-300 group-hover:text-white"
+                    />
+                  </div>
                 </div>
 
-                <h3 className="mb-5 text-[21px] font-semibold text-[#061735] transition-colors duration-300 group-hover:text-cyan-600">
+                <h3 className="mb-4 text-[20px] font-semibold text-[#061735] transition-colors duration-300 group-hover:text-blue-600">
                   {item.title}
                 </h3>
 
-                <p className="mx-auto max-w-[350px] text-[16px] leading-8 text-[#747da0]">
+                <p className="mx-auto max-w-[350px] text-[15px] leading-8 text-[#525d7a]">
                   {item.text}
                 </p>
+
+               
               </Link>
             );
           })}

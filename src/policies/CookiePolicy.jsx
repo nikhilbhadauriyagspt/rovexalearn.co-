@@ -10,20 +10,24 @@ const CookiePolicy = () => {
   return (
     <div className="bg-white min-h-screen font-['Poppins']">
       {/* Hero Section */}
-      <section className="relative w-full overflow-hidden bg-[#1a1a2e] pt-32 pb-24 text-white">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#4d5ef6] via-[#2b4ce0] to-[#2023d2] opacity-90" />
-        <div className="absolute -left-44 -top-52 h-[520px] w-[520px] rounded-full bg-white/5" />
-        <div className="absolute right-[10%] top-[-100px] h-[400px] w-[400px] rounded-full bg-white/5" />
-        
-        <div className="relative z-10 mx-auto max-w-[1200px] px-6 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 mb-6 backdrop-blur-md">
-            <Database size={16} className="text-cyan-300" />
-            <span className="text-xs font-bold uppercase tracking-widest">Tracking Policy</span>
+      <section className="relative overflow-hidden bg-[#f4f8ff] px-6 pb-24 pt-24 lg:pb-28 lg:pt-32">
+        <div className="absolute left-[-140px] top-20 h-[320px] w-[320px] rounded-full bg-blue-100" />
+        <div className="absolute right-[-120px] bottom-[-120px] h-[340px] w-[340px] rounded-full bg-cyan-100/70" />
+        <div className="absolute top-10 right-10 h-[220px] w-[220px] rounded-full border-[35px] border-blue-600/5" />
+
+        <div className="relative z-10 mx-auto max-w-[1250px] text-center">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-blue-100 px-5 py-2 text-[13px] font-semibold uppercase tracking-wide text-blue-700">
+            <Database size={16} />
+            Tracking Policy
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-4">
-            How We Use Cookies
+
+          <h1 className="mx-auto max-w-[800px] text-[40px] font-semibold leading-[1.12] tracking-[-0.5px] text-[#061735] md:text-[56px]">
+            How We Use <span className="text-blue-600">Cookies</span>
           </h1>
-          <p className="text-white/50 text-sm">Last updated: May 12, 2026</p>
+
+          <p className="mt-8 text-[15px] font-medium text-[#475467]">
+            Last updated: May 12, 2026
+          </p>
         </div>
       </section>
 
@@ -32,7 +36,7 @@ const CookiePolicy = () => {
         <div className="space-y-12 leading-relaxed text-[15px]">
           <section className="space-y-6">
             <p>
-              This Cookie Policy explains how <strong>Civic Bright Branch</strong> (“Company,” “we,” “us,” or “our”) uses cookies and similar tracking technologies when you visit our website <a href="http://civicbrightbranch.co/" className="text-[#0074d9] font-semibold hover:underline">http://civicbrightbranch.co/</a> (the “Website”). This policy should be read together with our <Link to="/privacy-policy" className="text-[#0074d9] font-semibold hover:underline">Privacy Policy</Link> and <Link to="/terms-of-service" className="text-[#0074d9] font-semibold hover:underline">Terms of Service</Link>.
+              This Cookie Policy explains how <strong>Nexlear Town</strong> (“Company,” “we,” “us,” or “our”) uses cookies and similar tracking technologies when you visit our website <a href="http://nexleartown.co/" className="text-[#0074d9] font-semibold hover:underline">http://nexleartown.co/</a> (the “Website”). This policy should be read together with our <Link to="/privacy-policy" className="text-[#0074d9] font-semibold hover:underline">Privacy Policy</Link> and <Link to="/terms-of-service" className="text-[#0074d9] font-semibold hover:underline">Terms of Service</Link>.
             </p>
           </section>
 
@@ -46,7 +50,7 @@ const CookiePolicy = () => {
 
           <section className="space-y-6">
             <h2 className="text-2xl font-semibold text-zinc-800">2. How We Use Cookies</h2>
-            <p>Civic Bright Branch uses cookies and similar technologies to:</p>
+            <p>Nexlear Town uses cookies and similar technologies to:</p>
             <ul className="list-disc pl-10 space-y-4">
               <li>Ensure the Website functions properly</li>
               <li>Maintain security and prevent fraudulent activity</li>
@@ -108,7 +112,7 @@ const CookiePolicy = () => {
           <section className="space-y-6">
             <h2 className="text-2xl font-semibold text-zinc-800">6. Do Not Track Signals</h2>
             <p>
-              Some browsers offer a “Do Not Track” (DNT) feature. At this time, there is no uniform industry standard for recognizing DNT signals, and Civic Bright Branch does not currently respond to such signals as detailed in our <Link to="/privacy-policy" className="text-[#0074d9] font-semibold hover:underline">Privacy Policy</Link>.
+              Some browsers offer a “Do Not Track” (DNT) feature. At this time, there is no uniform industry standard for recognizing DNT signals, and Nexlear Town does not currently respond to such signals as detailed in our <Link to="/privacy-policy" className="text-[#0074d9] font-semibold hover:underline">Privacy Policy</Link>.
             </p>
           </section>
 
@@ -119,16 +123,16 @@ const CookiePolicy = () => {
             </p>
           </section>
 
-          <section className="p-10 bg-blue-700 rounded-3xl text-white">
+          <section className="p-10 bg-blue-100 rounded-3xl text-black">
             <h2 className="text-xl font-semibold mb-6">8. Learn More</h2>
-            <p className="text-zinc-100 mb-8 text-sm leading-loose">
+            <p className=" mb-8 text-sm leading-loose">
               If you have questions or concerns about this Cookie Policy or our use of cookies, you may Learn More at:
             </p>
             <p className="text-2xl font-semibold mb-8">
-              <a href="mailto:info@civicbrightbranch.co" className="text-white hover:text-blue-400 transition-colors underline">info@civicbrightbranch.co</a>
+              <a href="mailto:info@nexleartown.co" className=" hover:text-blue-400 transition-colors underline">info@nexleartown.co</a>
             </p>
-            <p className="text-zinc-100 text-[10px] font-medium uppercase tracking-[0.2em]">
-              Civic Bright Branch &bull; User Privacy Division
+            <p className=" text-[10px] font-medium uppercase tracking-[0.2em]">
+              Nexlear Town &bull; User Privacy Division
             </p>
           </section>
         </div>

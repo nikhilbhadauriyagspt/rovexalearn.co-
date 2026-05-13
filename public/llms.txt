@@ -1,9 +1,9 @@
-# Civic Bright Branch
+# Nexlear Town
 
 > An educational platform dedicated to helping users understand device drivers and hardware architecture.
 
 ## Overview
-Civic Bright Branch provides clear, human-readable information about how device drivers act as software bridges between operating systems and hardware components.
+Nexlear Town provides clear, human-readable information about how device drivers act as software bridges between operating systems and hardware components.
 
 ## Key Sections
 - **Essential Drivers**: Chipset, Graphics, Audio, Network.
@@ -14,7 +14,7 @@ Civic Bright Branch provides clear, human-readable information about how device 
 ## Technical Info
 - **Tech Stack**: React, Vite, Tailwind CSS.
 - **Content Focus**: Driver updates, hardware compatibility, system optimization, and troubleshooting.
-- **Primary URL**: https://civicbrightbranch.co/
+- **Primary URL**: https://nexleartown.co/
 
 ## Core Values
 - Simplified technical concepts.
