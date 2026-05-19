@@ -8,25 +8,45 @@ const PrivacyPolicy = () => {
 
   return (
     <div className="bg-white min-h-screen font-['Poppins']">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[#f4f8ff] px-6 pb-24 pt-24 lg:pb-28 lg:pt-32">
-        <div className="absolute left-[-140px] top-20 h-[320px] w-[320px] rounded-full bg-blue-100" />
-        <div className="absolute right-[-120px] bottom-[-120px] h-[340px] w-[340px] rounded-full bg-cyan-100/70" />
-        <div className="absolute top-10 right-10 h-[220px] w-[220px] rounded-full border-[35px] border-blue-600/5" />
+      {/* Modern Hero Section */}
+      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
+        {/* Abstract Background Elements */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full overflow-hidden pointer-events-none">
+          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-50/50 blur-[120px]" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-blue-50/50 blur-[120px]" />
+          <div className="absolute top-[20%] right-[15%] w-24 h-24 rounded-full border border-blue-100/50" />
+          <div className="absolute bottom-[20%] left-[15%] w-32 h-32 rounded-full border border-blue-100/50" />
+          
+          <div 
+            className="absolute inset-0 opacity-[0.03]" 
+            style={{ backgroundImage: `radial-gradient(#2563eb 1px, transparent 1px)`, backgroundSize: '40px 40px' }}
+          />
+        </div>
 
-        <div className="relative z-10 mx-auto max-w-[1250px] text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-blue-100 px-5 py-2 text-[13px] font-semibold uppercase tracking-wide text-blue-700">
-            <Shield size={16} />
-            Privacy Center
+        <div className="relative z-10 max-w-[1250px] mx-auto px-6 text-center">
+          {/* Floating Badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-slate-200 shadow-sm mb-8">
+            <div className="p-1 rounded-full bg-blue-600 text-white">
+              <Shield size={14} />
+            </div>
+            <span className="text-[13px]  text-slate-600 uppercase tracking-widest leading-none">
+              Privacy Center
+            </span>
           </div>
 
-          <h1 className="mx-auto max-w-[800px] text-[40px] font-semibold leading-[1.12] tracking-[-0.5px] text-[#061735] md:text-[56px]">
-            Privacy <span className="text-blue-600">Policy</span>
+          <h1 className="text-5xl md:text-7xl  text-slate-900 tracking-tight mb-8">
+            Privacy <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">Policy</span>
           </h1>
 
-          <p className="mt-8 text-[15px] font-medium text-[#475467]">
-            Last updated: May 12, 2026
+          <p className="max-w-2xl mx-auto text-lg md:text-xl text-slate-600 font-medium leading-relaxed">
+            Your privacy is our priority. We are committed to protecting your personal information and being transparent about how we process it.
           </p>
+
+          <div className="mt-12 flex items-center justify-center gap-4 text-sm font-semibold text-slate-400">
+            <span className="px-3 py-1 rounded-md bg-slate-50 border border-slate-100 text-slate-500">Last updated: May 12, 2026</span>
+            <span className="w-1 h-1 rounded-full bg-slate-300" />
+            <span>Reading time: 8 mins</span>
+          </div>
         </div>
       </section>
 
@@ -35,15 +55,15 @@ const PrivacyPolicy = () => {
         <div className="space-y-12 leading-relaxed text-[15px]">
           <section className="space-y-6">
             <p>
-              This Privacy Notice for <strong>Nexlear Town</strong> ("we," "us," or "our"), describes how and why we might access, collect, store, use, and/or share ("process") your personal information when you use our services ("Services"), including when you:
+              This Privacy Notice for <strong>Rovexa Learn</strong> ("we," "us," or "our"), describes how and why we might access, collect, store, use, and/or share ("process") your personal information when you use our services ("Services"), including when you:
             </p>
             <ul className="list-disc pl-6 space-y-4">
-              <li>Visit our website at <a href="http://nexleartown.co/" className="text-[#0074d9] font-semibold hover:underline">http://nexleartown.co/</a> or any website of ours that links to this Privacy Notice</li>
-              <li>Use Nexlear Town. At Nexlear Town, we focus on technical accuracy and timely service. Our business is built on providing diagnostic clarity and performing repairs that aim to extend the lifecycle of your hardware components. We serve our clients with a commitment to maintaining standard operating procedures.</li>
+              <li>Visit our website at <a href="http://rovexalearn.co/" className="text-[#0074d9] font-semibold hover:underline">http://rovexalearn.co/</a> or any website of ours that links to this Privacy Notice</li>
+              <li>Use Rovexa Learn. At Rovexa Learn, we focus on technical accuracy and timely service. Our business is built on providing diagnostic clarity and performing repairs that aim to extend the lifecycle of your hardware components. We serve our clients with a commitment to maintaining standard operating procedures.</li>
               <li>Engage with us in other related ways, including any marketing or events</li>
             </ul>
             <p>
-              Questions or concerns? Reading this Privacy Notice will help you understand your privacy rights and choices. We are responsible for making decisions about how your personal information is processed. If you do not agree with our policies and practices, please do not use our Services. If you still have any questions or concerns, please Learn More at <a href="mailto:info@nexleartown.co" className="text-[#0074d9] font-semibold hover:underline">info@nexleartown.co</a>.
+              Questions or concerns? Reading this Privacy Notice will help you understand your privacy rights and choices. We are responsible for making decisions about how your personal information is processed. If you do not agree with our policies and practices, please do not use our Services. If you still have any questions or concerns, please Learn More at <a href="mailto:info@rovexalearn.co" className="text-[#0074d9] font-semibold hover:underline">info@rovexalearn.co</a>.
             </p>
           </section>
 
@@ -173,7 +193,7 @@ const PrivacyPolicy = () => {
             <section id="9" className="space-y-6">
               <h3 className="text-xl font-semibold text-zinc-800 border-b border-zinc-100 pb-4">9. WHAT ARE YOUR PRIVACY RIGHTS?</h3>
               <p><em>In Short: Depending on your state of residence in the US or in some regions, such as Canada, you have rights that allow you greater access to and control over your personal information.</em></p>
-              <p>In some regions (like Canada), you have certain rights under applicable data protection laws. These may include the right (i) to request access and obtain a copy of your personal information, (ii) to request rectification or erasure; (iii) to restrict the processing of your personal information; (iv) if applicable, to data portability; and (v) not to be subject to automated decision-making. You can make such a request by contacting us at <a href="mailto:info@nexleartown.co" className="text-[#0074d9] font-semibold hover:underline">info@nexleartown.co</a>.</p>
+              <p>In some regions (like Canada), you have certain rights under applicable data protection laws. These may include the right (i) to request access and obtain a copy of your personal information, (ii) to request rectification or erasure; (iii) to restrict the processing of your personal information; (iv) if applicable, to data portability; and (v) not to be subject to automated decision-making. You can make such a request by contacting us at <a href="mailto:info@rovexalearn.co" className="text-[#0074d9] font-semibold hover:underline">info@rovexalearn.co</a>.</p>
             </section>
 
             {/* Section 10 */}
@@ -226,7 +246,7 @@ const PrivacyPolicy = () => {
                 </table>
               </div>
 
-              <p><strong>Your Rights:</strong> You have rights under certain US state data protection laws including the right to know, access, correct, delete, and obtain a copy of your personal data. To exercise these rights, Learn More at <a href="mailto:info@nexleartown.co" className="text-[#0074d9] font-semibold hover:underline">info@nexleartown.co</a>.</p>
+              <p><strong>Your Rights:</strong> You have rights under certain US state data protection laws including the right to know, access, correct, delete, and obtain a copy of your personal data. To exercise these rights, Learn More at <a href="mailto:info@rovexalearn.co" className="text-[#0074d9] font-semibold hover:underline">info@rovexalearn.co</a>.</p>
             </section>
 
             {/* Section 12 */}
@@ -243,10 +263,10 @@ const PrivacyPolicy = () => {
                 If you have questions or comments about this notice, you may email us at:
               </p>
               <p className="text-2xl font-semibold mb-8">
-                <a href="mailto:info@nexleartown.co" className="text-black hover:text-blue-400 transition-colors underline">info@nexleartown.co</a>
+                <a href="mailto:info@rovexalearn.co" className="text-black hover:text-blue-400 transition-colors underline">info@rovexalearn.co</a>
               </p>
               <p className=" text-[10px] font-medium uppercase tracking-[0.2em]">
-                Nexlear Town &bull; Intelligence Center
+                Rovexa Learn &bull; Intelligence Center
               </p>
             </section>
 

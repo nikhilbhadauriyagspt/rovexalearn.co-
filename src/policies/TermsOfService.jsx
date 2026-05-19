@@ -8,25 +8,45 @@ const TermsOfService = () => {
 
   return (
     <div className="bg-white min-h-screen font-['Poppins']">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[#f4f8ff] px-6 pb-24 pt-24 lg:pb-28 lg:pt-32">
-        <div className="absolute left-[-140px] top-20 h-[320px] w-[320px] rounded-full bg-blue-100" />
-        <div className="absolute right-[-120px] bottom-[-120px] h-[340px] w-[340px] rounded-full bg-cyan-100/70" />
-        <div className="absolute top-10 right-10 h-[220px] w-[220px] rounded-full border-[35px] border-blue-600/5" />
+      {/* Modern Hero Section */}
+      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
+        {/* Abstract Background Elements */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full overflow-hidden pointer-events-none">
+          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-50/50 blur-[120px]" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-indigo-50/50 blur-[120px]" />
+          <div className="absolute top-[20%] right-[15%] w-24 h-24 rounded-full border border-blue-100/50" />
+          <div className="absolute bottom-[20%] left-[15%] w-32 h-32 rounded-full border border-indigo-100/50" />
+          
+          <div 
+            className="absolute inset-0 opacity-[0.03]" 
+            style={{ backgroundImage: `radial-gradient(#4f46e5 1px, transparent 1px)`, backgroundSize: '40px 40px' }}
+          />
+        </div>
 
-        <div className="relative z-10 mx-auto max-w-[1250px] text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-blue-100 px-5 py-2 text-[13px] font-semibold uppercase tracking-wide text-blue-700">
-            <Gavel size={16} />
-            Legal Framework
+        <div className="relative z-10 max-w-[1250px] mx-auto px-6 text-center">
+          {/* Floating Badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-slate-200 shadow-sm mb-8">
+            <div className="p-1 rounded-full bg-blue-600 text-white">
+              <Gavel size={14} />
+            </div>
+            <span className="text-[13px]  text-slate-600 uppercase tracking-widest leading-none">
+              Legal Framework
+            </span>
           </div>
 
-          <h1 className="mx-auto max-w-[800px] text-[40px] font-semibold leading-[1.12] tracking-[-0.5px] text-[#061735] md:text-[56px]">
-            Terms of <span className="text-blue-600">Service</span>
+          <h1 className="text-5xl md:text-7xl  text-slate-900 tracking-tight mb-8">
+            Terms of <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">Service</span>
           </h1>
 
-          <p className="mt-8 text-[15px] font-medium text-[#475467]">
-            Last updated: May 12, 2026
+          <p className="max-w-2xl mx-auto text-lg md:text-xl text-slate-600 font-medium leading-relaxed">
+            Please read these terms carefully before using our services. They constitute a legally binding agreement between you and Rovexa Learn.
           </p>
+
+          <div className="mt-12 flex items-center justify-center gap-4 text-sm font-semibold text-slate-400">
+            <span className="px-3 py-1 rounded-md bg-slate-50 border border-slate-100 text-slate-500">Last updated: May 12, 2026</span>
+            <span className="w-1 h-1 rounded-full bg-slate-300" />
+            <span>Reading time: 15 mins</span>
+          </div>
         </div>
       </section>
 
@@ -36,19 +56,19 @@ const TermsOfService = () => {
           <section className="space-y-6">
             <h2 className="text-xl font-semibold text-zinc-800">Agreement to Our Legal Terms</h2>
             <p>
-              We are <strong>Nexlear Town</strong> ("Company," "we," "us," or "our").
+              We are <strong>Rovexa Learn</strong> ("Company," "we," "us," or "our").
             </p>
             <p>
-              We operate the website <a href="http://nexleartown.co/" className="text-[#0074d9] font-semibold hover:underline">http://nexleartown.co/</a> (the "Site"), as well as any other related products and services that refer or link to these legal terms (the "Legal Terms") (collectively, the "Services").
+              We operate the website <a href="http://rovexalearn.co/" className="text-[#0074d9] font-semibold hover:underline">http://rovexalearn.co/</a> (the "Site"), as well as any other related products and services that refer or link to these legal terms (the "Legal Terms") (collectively, the "Services").
             </p>
             <p>
-              Nexlear Town was founded on the principle that hardware repairs and optimizations should be handled with the same level of precision as industrial maintenance. We recognize that modern hardware components are complex electronic systems that require specialized knowledge and calibrated tools for effective servicing.
+              Rovexa Learn was founded on the principle that hardware repairs and optimizations should be handled with the same level of precision as industrial maintenance. We recognize that modern hardware components are complex electronic systems that require specialized knowledge and calibrated tools for effective servicing.
             </p>
             <p>
-              You can Learn More by email at <a href="mailto:info@nexleartown.co" className="text-[#0074d9] font-semibold hover:underline">info@nexleartown.co</a>.
+              You can Learn More by email at <a href="mailto:info@rovexalearn.co" className="text-[#0074d9] font-semibold hover:underline">info@rovexalearn.co</a>.
             </p>
             <p>
-              These Legal Terms constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you"), and Nexlear Town, concerning your access to and use of the Services. You agree that by accessing the Services, you have read, understood, and agreed to be bound by all of these Legal Terms. IF YOU DO NOT AGREE WITH ALL OF THESE LEGAL TERMS, THEN YOU ARE EXPRESSLY PROHIBITED FROM USING THE SERVICES AND YOU MUST DISCONTINUE USE IMMEDIATELY.
+              These Legal Terms constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you"), and Rovexa Learn, concerning your access to and use of the Services. You agree that by accessing the Services, you have read, understood, and agreed to be bound by all of these Legal Terms. IF YOU DO NOT AGREE WITH ALL OF THESE LEGAL TERMS, THEN YOU ARE EXPRESSLY PROHIBITED FROM USING THE SERVICES AND YOU MUST DISCONTINUE USE IMMEDIATELY.
             </p>
             <p>
               Supplemental terms and conditions or documents that may be posted on the Services from time to time are hereby expressly incorporated herein by reference. We reserve the right, in our sole discretion, to make changes or modifications to these Legal Terms at any time and for any reason. We will alert you about any changes by updating the "Last updated" date of these Legal Terms, and you waive any right to receive specific notice of each such change. It is your responsibility to periodically review these Legal Terms to stay informed of updates. You will be subject to, and will be deemed to have been made aware of and to have accepted, the changes in any revised Legal Terms by your continued use of the Services after the date such revised Legal Terms are posted.
@@ -106,7 +126,7 @@ const TermsOfService = () => {
               </ul>
               <p>solely for your personal, non-commercial use or internal business purpose.</p>
               <p>Except as set out in this section or elsewhere in our Legal Terms, no part of the Services and no Content or Marks may be copied, reproduced, aggregated, republished, uploaded, posted, publicly displayed, encoded, translated, transmitted, distributed, sold, licensed, or otherwise exploited for any commercial purpose whatsoever, without our express prior written permission.</p>
-              <p>If you wish to make any use of the Services, Content, or Marks other than as set out in this section or elsewhere in our Legal Terms, please address your request to: <a href="mailto:info@nexleartown.co" className="text-blue-600 font-bold hover:underline">info@nexleartown.co</a>. If we ever grant you the permission to post, reproduce, or publicly display any part of our Services or Content, you must identify us as the owners or licensors of the Services, Content, or Marks and ensure that any copyright or proprietary notice appears or is visible on posting, reproducing, or displaying our Content.</p>
+              <p>If you wish to make any use of the Services, Content, or Marks other than as set out in this section or elsewhere in our Legal Terms, please address your request to: <a href="mailto:info@rovexalearn.co" className="text-blue-600  hover:underline">info@rovexalearn.co</a>. If we ever grant you the permission to post, reproduce, or publicly display any part of our Services or Content, you must identify us as the owners or licensors of the Services, Content, or Marks and ensure that any copyright or proprietary notice appears or is visible on posting, reproducing, or displaying our Content.</p>
               <p>We reserve all rights not expressly granted to you in and to the Services, Content, and Marks.</p>
               <p>Any breach of these Intellectual Property Rights will constitute a material breach of our Legal Terms and your right to use our Services will terminate immediately.</p>
               <p><strong>Your submissions</strong></p>
@@ -194,7 +214,7 @@ const TermsOfService = () => {
 
             <section id="8" className="space-y-6">
               <h3 className="text-xl font-black text-zinc-900 uppercase border-b border-zinc-100 pb-4">8. PRIVACY POLICY</h3>
-              <p>We care about data privacy and security. Please review our Privacy Policy: <a href="http://nexleartown.co/privacy-policy" className="text-blue-600 font-bold hover:underline">http://nexleartown.co/privacy-policy</a>. By using the Services, you agree to be bound by our Privacy Policy, which is incorporated into these Legal Terms. Please be advised the Services are hosted in the United States. If you access the Services from any other region of the world with laws or other requirements governing personal data collection, use, or disclosure that differ from applicable laws in the United States, then through your continued use of the Services, you are transferring your data to the United States, and you expressly consent to have your data transferred to and processed in the United States.</p>
+              <p>We care about data privacy and security. Please review our Privacy Policy: <a href="http://rovexalearn.co/privacy-policy" className="text-blue-600  hover:underline">http://rovexalearn.co/privacy-policy</a>. By using the Services, you agree to be bound by our Privacy Policy, which is incorporated into these Legal Terms. Please be advised the Services are hosted in the United States. If you access the Services from any other region of the world with laws or other requirements governing personal data collection, use, or disclosure that differ from applicable laws in the United States, then through your continued use of the Services, you are transferring your data to the United States, and you expressly consent to have your data transferred to and processed in the United States.</p>
             </section>
 
             <section id="9" className="space-y-6">
@@ -260,10 +280,10 @@ const TermsOfService = () => {
                 In order to resolve a complaint regarding the Services or to receive further information regarding use of the Services, please Learn More at:
               </p>
               <p className="text-2xl font-black mb-8">
-                <a href="mailto:info@nexleartown.co" className="text-black hover:text-blue-400 transition-colors underline">info@nexleartown.co</a>
+                <a href="mailto:info@rovexalearn.co" className="text-black hover:text-blue-400 transition-colors underline">info@rovexalearn.co</a>
               </p>
               <p className=" text-[10px] font-black uppercase tracking-[0.2em]">
-                Nexlear Town &bull; Legal Affairs Division
+                Rovexa Learn &bull; Legal Affairs Division
               </p>
             </section>
           </div>

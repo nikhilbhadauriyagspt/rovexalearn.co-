@@ -9,25 +9,45 @@ const CookiePolicy = () => {
 
   return (
     <div className="bg-white min-h-screen font-['Poppins']">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[#f4f8ff] px-6 pb-24 pt-24 lg:pb-28 lg:pt-32">
-        <div className="absolute left-[-140px] top-20 h-[320px] w-[320px] rounded-full bg-blue-100" />
-        <div className="absolute right-[-120px] bottom-[-120px] h-[340px] w-[340px] rounded-full bg-cyan-100/70" />
-        <div className="absolute top-10 right-10 h-[220px] w-[220px] rounded-full border-[35px] border-blue-600/5" />
+      {/* Modern Hero Section */}
+      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
+        {/* Abstract Background Elements */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full overflow-hidden pointer-events-none">
+          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-50/50 blur-[120px]" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-cyan-50/50 blur-[120px]" />
+          <div className="absolute top-[20%] right-[15%] w-24 h-24 rounded-full border border-blue-100/50" />
+          <div className="absolute bottom-[20%] left-[15%] w-32 h-32 rounded-full border border-cyan-100/50" />
+          
+          <div 
+            className="absolute inset-0 opacity-[0.03]" 
+            style={{ backgroundImage: `radial-gradient(#2563eb 1px, transparent 1px)`, backgroundSize: '40px 40px' }}
+          />
+        </div>
 
-        <div className="relative z-10 mx-auto max-w-[1250px] text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-blue-100 px-5 py-2 text-[13px] font-semibold uppercase tracking-wide text-blue-700">
-            <Database size={16} />
-            Tracking Policy
+        <div className="relative z-10 max-w-[1250px] mx-auto px-6 text-center">
+          {/* Floating Badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-slate-200 shadow-sm mb-8">
+            <div className="p-1 rounded-full bg-blue-600 text-white">
+              <Database size={14} />
+            </div>
+            <span className="text-[13px]  text-slate-600 uppercase tracking-widest leading-none">
+              Tracking Policy
+            </span>
           </div>
 
-          <h1 className="mx-auto max-w-[800px] text-[40px] font-semibold leading-[1.12] tracking-[-0.5px] text-[#061735] md:text-[56px]">
-            How We Use <span className="text-blue-600">Cookies</span>
+          <h1 className="text-5xl md:text-7xl  text-slate-900 tracking-tight mb-8">
+            How We Use <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-cyan-600">Cookies</span>
           </h1>
 
-          <p className="mt-8 text-[15px] font-medium text-[#475467]">
-            Last updated: May 12, 2026
+          <p className="max-w-2xl mx-auto text-lg md:text-xl text-slate-600 font-medium leading-relaxed">
+            Ensuring transparency and clarity in our cookie usage to protect your privacy and provide a seamless browsing experience.
           </p>
+
+          <div className="mt-12 flex items-center justify-center gap-4 text-sm font-semibold text-slate-400">
+            <span className="px-3 py-1 rounded-md bg-slate-50 border border-slate-100 text-slate-500">Last updated: May 12, 2026</span>
+            <span className="w-1 h-1 rounded-full bg-slate-300" />
+            <span>Reading time: 4 mins</span>
+          </div>
         </div>
       </section>
 
@@ -36,7 +56,7 @@ const CookiePolicy = () => {
         <div className="space-y-12 leading-relaxed text-[15px]">
           <section className="space-y-6">
             <p>
-              This Cookie Policy explains how <strong>Nexlear Town</strong> (“Company,” “we,” “us,” or “our”) uses cookies and similar tracking technologies when you visit our website <a href="http://nexleartown.co/" className="text-[#0074d9] font-semibold hover:underline">http://nexleartown.co/</a> (the “Website”). This policy should be read together with our <Link to="/privacy-policy" className="text-[#0074d9] font-semibold hover:underline">Privacy Policy</Link> and <Link to="/terms-of-service" className="text-[#0074d9] font-semibold hover:underline">Terms of Service</Link>.
+              This Cookie Policy explains how <strong>Rovexa Learn</strong> (“Company,” “we,” “us,” or “our”) uses cookies and similar tracking technologies when you visit our website <a href="http://rovexalearn.co/" className="text-[#0074d9] font-semibold hover:underline">http://rovexalearn.co/</a> (the “Website”). This policy should be read together with our <Link to="/privacy-policy" className="text-[#0074d9] font-semibold hover:underline">Privacy Policy</Link> and <Link to="/terms-of-service" className="text-[#0074d9] font-semibold hover:underline">Terms of Service</Link>.
             </p>
           </section>
 
@@ -50,7 +70,7 @@ const CookiePolicy = () => {
 
           <section className="space-y-6">
             <h2 className="text-2xl font-semibold text-zinc-800">2. How We Use Cookies</h2>
-            <p>Nexlear Town uses cookies and similar technologies to:</p>
+            <p>Rovexa Learn uses cookies and similar technologies to:</p>
             <ul className="list-disc pl-10 space-y-4">
               <li>Ensure the Website functions properly</li>
               <li>Maintain security and prevent fraudulent activity</li>
@@ -112,7 +132,7 @@ const CookiePolicy = () => {
           <section className="space-y-6">
             <h2 className="text-2xl font-semibold text-zinc-800">6. Do Not Track Signals</h2>
             <p>
-              Some browsers offer a “Do Not Track” (DNT) feature. At this time, there is no uniform industry standard for recognizing DNT signals, and Nexlear Town does not currently respond to such signals as detailed in our <Link to="/privacy-policy" className="text-[#0074d9] font-semibold hover:underline">Privacy Policy</Link>.
+              Some browsers offer a “Do Not Track” (DNT) feature. At this time, there is no uniform industry standard for recognizing DNT signals, and Rovexa Learn does not currently respond to such signals as detailed in our <Link to="/privacy-policy" className="text-[#0074d9] font-semibold hover:underline">Privacy Policy</Link>.
             </p>
           </section>
 
@@ -129,10 +149,10 @@ const CookiePolicy = () => {
               If you have questions or concerns about this Cookie Policy or our use of cookies, you may Learn More at:
             </p>
             <p className="text-2xl font-semibold mb-8">
-              <a href="mailto:info@nexleartown.co" className=" hover:text-blue-400 transition-colors underline">info@nexleartown.co</a>
+              <a href="mailto:info@rovexalearn.co" className=" hover:text-blue-400 transition-colors underline">info@rovexalearn.co</a>
             </p>
             <p className=" text-[10px] font-medium uppercase tracking-[0.2em]">
-              Nexlear Town &bull; User Privacy Division
+              Rovexa Learn &bull; User Privacy Division
             </p>
           </section>
         </div>

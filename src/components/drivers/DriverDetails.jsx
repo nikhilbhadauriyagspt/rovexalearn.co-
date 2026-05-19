@@ -30,7 +30,7 @@ const DriverDetails = ({ title, subheading, content, items, dark = false }) => {
             >
               <div className="flex items-start justify-between mb-8">
                 <div>
-                   <h3 className={`text-xl font-bold   mb-2 ${dark ? 'text-white' : 'text-zinc-900'}`}>
+                   <h3 className={`text-xl    mb-2 ${dark ? 'text-white' : 'text-zinc-900'}`}>
                     {item.title}
                   </h3>
                   <p className={`text-[13px] font-medium leading-relaxed ${dark ? 'text-zinc-400' : 'text-zinc-500'}`}>
@@ -47,7 +47,7 @@ const DriverDetails = ({ title, subheading, content, items, dark = false }) => {
                   <h3 className={`text-[10px] font-black  tracking-widest mb-4 ${dark ? 'text-blue-400' : 'text-blue-600'}`}>Core Features</h3>
                   <ul className="space-y-3">
                     {item.why.map((feature, i) => (
-                      <li key={i} className="flex items-center gap-2 text-[11px] font-bold  tracking-wide opacity-80">
+                      <li key={i} className="flex items-center gap-2 text-[11px]   tracking-wide opacity-80">
                         <div className="w-1 h-1 rounded-full bg-blue-600" />
                         {feature}
                       </li>
@@ -58,7 +58,7 @@ const DriverDetails = ({ title, subheading, content, items, dark = false }) => {
                   <h3 className={`text-[10px] font-black  tracking-widest mb-4 ${dark ? 'text-red-400' : 'text-red-600'}`}>Failure Signs</h3>
                   <ul className="space-y-3">
                     {item.signs.map((sign, i) => (
-                      <li key={i} className="flex items-center gap-2 text-[11px] font-bold  tracking-wide opacity-80">
+                      <li key={i} className="flex items-center gap-2 text-[11px]   tracking-wide opacity-80">
                         <AlertTriangle size={12} className={dark ? 'text-red-400' : 'text-red-600'} />
                         {sign}
                       </li>

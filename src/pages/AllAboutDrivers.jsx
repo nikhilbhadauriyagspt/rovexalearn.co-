@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import CategoryOverview from '../components/drivers/CategoryOverview';
+import Process from '../components/drivers/Process';
 import Troubleshooting from '../components/drivers/Troubleshooting';
 import FeatureBanners from '../components/FeatureBanners';
 
@@ -117,7 +118,7 @@ const AllAboutDrivers = () => {
       color: 'purple',
     },
     {
-      title: 'Power Management Driver',
+      title: 'Power Driver',
       content: 'Helps control battery use, sleep mode, heat balance, and power behavior for smoother daily use.',
       color: 'purple',
     },
@@ -179,7 +180,7 @@ const AllAboutDrivers = () => {
     'Monitor Driver': '/monitor.avif',
     'BIOS / UEFI': '/bios.avif',
     'Security Driver': '/security.avif',
-    'Power Management Driver': '/power.avif',
+    'Power  Driver': '/power.avif',
     'Advanced Display Support': '/display.avif',
   };
 
@@ -217,89 +218,49 @@ const AllAboutDrivers = () => {
 
   return (
     <div className="bg-white font-['Poppins']">
+      <CategoryOverview onAction={() => { }} />
+
       <AboutSection />
 
-      {/* Why Drivers Matter */}
-      <section className="relative w-full overflow-hidden bg-white px-6 py-24 font-['Poppins'] lg:py-28">
-        <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-20 lg:grid-cols-2">
-
-          {/* LEFT CONTENT */}
-          <div className="max-w-[650px]">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="flex h-[12px] w-[30px] items-center rounded-full bg-blue-600 p-[2px]">
-                <span className="h-2 w-2 rounded-full bg-white" />
-              </span>
-              <span className="text-[14px] font-medium uppercase tracking-wide text-blue-600">
-                Why Drivers Matter
-              </span>
-            </div>
-
-            <h2 className="mb-7 text-[34px] font-semibold leading-[1.22] tracking-[-0.5px] text-[#061735] md:text-[42px]">
-              Why Software Drivers Are Important For Every Device.
-            </h2>
-
-            <p className="mb-5 text-[16px] leading-8 text-[#475467]">
-              Software drivers work like a communication layer between your computer
-              and the hardware connected to it. They help the operating system
-              understand how to use devices such as displays, speakers, printers,
-              USB ports, wireless adapters, and other components.
-            </p>
-
-            <p className="mb-9 text-[16px] leading-8 text-[#475467]">
-              Nexlear Town explains these topics in a simple educational
-              way, so users can understand the role of different drivers without
-              confusing technical language or service-based claims.
-            </p>
-          </div>
-
-          {/* RIGHT IMAGE */}
-          <div className="relative flex justify-center lg:justify-end">
-            <div className="absolute left-20 top-16 h-[350px] w-[350px] rounded-full border-[48px] border-blue-700" />
-
-            <div className="relative z-10">
-              <img
-                src="/why-driver-man.avif"
-                alt="Software driver learning illustration"
-                className="h-[460px] w-[350px] border-[8px] border-white bg-white shadow-[0_22px_55px_rgba(15,23,42,0.16)] object-cover"
-              />
 
 
-            </div>
-          </div>
-        </div>
+      <section className="relative w-full overflow-hidden bg-white font-['Poppins']">
+        <img
+          src="/why-driver-man.avif"
+          alt="Software driver learning illustration"
+          className="block h-full max-h-[850px] w-full object-contain"
+          loading="lazy"
+        />
       </section>
-      <FeatureBanners />
 
-      <CategoryOverview onAction={() => { }} />
+
+
 
       {/* Driver Categories */}
       <section
         id="category"
-        className="relative overflow-hidden bg-[#0b0b1d] px-6 py-24 font-['Poppins']"
+        className="relative overflow-hidden bg-white px-6 py-24 font-['Poppins']"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.25),transparent_48%)]" />
-
-        <div className="relative z-10 mx-auto max-w-[1250px]">
-          <div className="mb-20 text-center">
-            <p className="mb-5 inline-flex items-center gap-2 text-[14px] font-semibold uppercase tracking-wide text-blue-500">
-              <BookOpen size={17} />
-              Driver Categories
+        <div className="mx-auto max-w-[1900px]">
+          <div className="mb-16 text-center">
+            <p className="mb-4 text-[13px]  uppercase tracking-[0.35em] text-blue-600">
+              Driver Topics
             </p>
 
-            <h2 className="mx-auto max-w-[760px] text-[34px] font-semibold leading-[1.2] text-white md:text-[42px]">
-              Explore Essential Software Driver Learning Modules
+            <h2 className="text-[30px]  leading-[1.15] tracking-[-1px] text-[#061735] md:text-[45px]">
+              Simple Driver Learning Categories
             </h2>
 
-            <p className="mx-auto mt-5 max-w-[650px] text-[16px] leading-8 text-white/65">
-              Explore common driver areas and understand how different parts of a
-              computer communicate with connected hardware.
+            <p className="mx-auto mt-5 max-w-[760px] text-[16px] leading-8 text-[#52617d]">
+              Learn about common computer driver topics like graphics, audio, Wi-Fi,
+              printer, USB, Bluetooth, chipset, display, and more.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mx-auto flex max-w-[1700px] flex-wrap justify-center gap-x-8 gap-y-6">
             {driverTypes
               .flatMap((group) => group.items)
-              .slice(0, 12)
+              .slice(0, 15)
               .map((item, index) => {
                 const Icon = getCategoryIcon(item.title);
 
@@ -307,27 +268,98 @@ const AllAboutDrivers = () => {
                   <Link
                     key={index}
                     to={getLinkPath(item.title)}
-                    className="group relative flex min-h-[150px] flex-col items-center justify-center rounded-[10px] border border-white/15 bg-white/[0.04] px-5 pt-12 pb-7 text-center transition-all duration-500 hover:-translate-y-2 hover:border-blue-500/80 hover:bg-blue-600 hover:shadow-[0_24px_70px_rgba(37,99,235,0.28)]"
+                    className="group flex min-h-[72px] w-full items-center gap-4 border-b border-[#dbe4f1] px-2 pb-5 transition-all duration-300 hover:border-blue-500 sm:w-[45%] lg:w-[30%] xl:w-[18%]"
                   >
-                    <span className="absolute -top-8 z-10 flex h-20 w-20 items-center justify-center rounded-full bg-[#071735] text-blue-400 ring-1 ring-blue-500/30 transition-all duration-500 group-hover:bg-white group-hover:text-blue-600 group-hover:shadow-[0_15px_35px_rgba(255,255,255,0.18)]">
-                      <Icon size={30} strokeWidth={1.7} />
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#eef5ff] text-blue-600 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white">
+                      <Icon size={20} strokeWidth={1.8} />
                     </span>
 
-                    <h3 className="mt-5 text-[17px] font-semibold leading-6 text-white">
+                    <h3 className="text-[15px] font-semibold leading-snug text-[#061735] transition-all duration-300 group-hover:text-blue-600">
                       {item.title}
                     </h3>
-
-                    <p className="mt-3 text-[13px] leading-6 text-white/60 transition group-hover:text-white/85 line-clamp-2">
-                      {item.content}
-                    </p>
                   </Link>
                 );
               })}
           </div>
         </div>
       </section>
+      <Process />
 
       <FAQSection />
+
+      {/* Latest Blog Section */}
+      <section className="relative overflow-hidden bg-[#f4f8ff] px-6 py-24 font-['Poppins']">
+        
+        
+        <div className="relative z-10 mx-auto max-w-[1580px]">
+          <div className="mb-16 text-center">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-blue-100 px-5 py-2 text-[13px]  uppercase tracking-wide text-blue-700">
+              <BookOpen size={16} />
+              Driver Learning Hub
+            </div>
+
+            <h2 className="text-[32px]  leading-[1.15] tracking-tight text-[#061735] md:text-[40px]">
+              Latest Driver Learning Articles
+            </h2>
+
+            <p className="mx-auto mt-5 max-w-[700px] text-[16px] leading-8 text-[#52617d]">
+              Stay updated with simple, beginner-friendly articles and guides about software drivers and hardware communication.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {latestBlogs.map((post) => (
+              <Link
+                key={post.id}
+                to={`/blog/${post.id}`}
+                className="group flex flex-col h-full bg-white border border-slate-200/60 p-5 shadow-[0_15px_45px_rgba(15,23,42,0.04)] transition-all duration-300 hover:-translate-y-2 hover:border-blue-300 hover:shadow-[0_25px_70px_rgba(37,99,235,0.12)]"
+              >
+                <div className="mb-5 overflow-hidden bg-slate-50">
+                  <img
+                    src={post.image}
+                    alt={post.title}
+                    className="h-[220px] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+
+                <div className="mb-4 flex items-center gap-4 text-[12px] font-semibold text-slate-500">
+                  <span className="flex items-center gap-1.5">
+                    <Calendar size={14} className="text-blue-600" />
+                    {post.date}
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <Clock size={14} className="text-blue-600" />
+                    {post.readTime}
+                  </span>
+                </div>
+
+                <h3 className="mb-3 text-[21px]  leading-snug text-[#061735] transition group-hover:text-blue-600">
+                  {post.title}
+                </h3>
+
+                <p className="mb-6 line-clamp-3 text-[14px] leading-relaxed text-[#52617d]">
+                  {post.excerpt}
+                </p>
+
+                <div className="mt-auto flex items-center gap-2 text-[13px]  uppercase tracking-wider text-blue-600">
+                  Read Article
+                  <ArrowRight size={16} className="transition group-hover:translate-x-1" />
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-16 text-center">
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-3 rounded-full bg-[#061735] px-9 py-4 text-[15px]  text-white transition hover:bg-blue-600"
+            >
+              View All Articles
+              <ArrowRight size={18} />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <CTASection />
     </div>

@@ -2,26 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Main Pages -->
   <url>
-    <loc>https://nexleartown.co/</loc>
+    <loc>https://rovexalearn.co/</loc>
     <priority>1.0</priority>
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://nexleartown.co/about</loc>
+    <loc>https://rovexalearn.co/about</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://nexleartown.co/ask</loc>
+    <loc>https://rovexalearn.co/ask</loc>
     <priority>0.8</priority>
   </url>
 
   
 
   <!-- Policies -->
-  <url><loc>https://nexleartown.co/privacy-policy</loc><priority>0.3</priority></url>
-  <url><loc>https://nexleartown.co/terms-of-service</loc><priority>0.3</priority></url>
-  <url><loc>https://nexleartown.co/cookie-policy</loc><priority>0.3</priority></url>
-  <url><loc>https://nexleartown.co/disclaimer</loc><priority>0.3</priority></url>
+  <url><loc>https://rovexalearn.co/privacy-policy</loc><priority>0.3</priority></url>
+  <url><loc>https://rovexalearn.co/terms-of-service</loc><priority>0.3</priority></url>
+  <url><loc>https://rovexalearn.co/cookie-policy</loc><priority>0.3</priority></url>
+  <url><loc>https://rovexalearn.co/disclaimer</loc><priority>0.3</priority></url>
 </urlset>
 
 

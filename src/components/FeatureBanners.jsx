@@ -50,7 +50,7 @@ const FeatureBanners = () => {
           <p className="mb-6 max-w-[650px] text-[16px] leading-8 text-[#475467]">
             Software drivers can feel confusing at first, but they are simply
             small programs that help your computer understand connected
-            hardware. Nexlear Town explains these topics in a clear and
+            hardware. Rovexa Learn explains these topics in a clear and
             beginner-friendly way.
           </p>
 

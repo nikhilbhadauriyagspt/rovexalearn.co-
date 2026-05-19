@@ -1,7 +1,16 @@
-import { useParams, Link } from 'react-router-dom';
-import { blogPosts } from '../blogData';
-import { ArrowLeft, Clock, Calendar, Share2, CheckCircle2, ChevronLeft, Sparkles } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useParams, Link } from "react-router-dom";
+import { blogPosts } from "../blogData";
+import {
+  ArrowLeft,
+  Clock,
+  Calendar,
+  Share2,
+  CheckCircle2,
+  ChevronLeft,
+  BookOpen,
+  ArrowRight,
+} from "lucide-react";
+import { useEffect, useState } from "react";
 
 const BlogDetail = () => {
   const { id } = useParams();
@@ -15,87 +24,113 @@ const BlogDetail = () => {
   const handleShare = () => {
     navigator.clipboard.writeText(window.location.href);
     setCopied(true);
+
     setTimeout(() => setCopied(false), 3000);
   };
 
   if (!post) {
     return (
-      <div className="min-h-screen pt-44 flex flex-col items-center justify-center bg-white">
-        <h2 className="text-2xl font-bold text-gray-950 mb-4">Article not found</h2>
+      <div className="flex min-h-screen flex-col items-center justify-center bg-white pt-44 font-['Poppins']">
+        <h2 className="mb-4 text-3xl  text-[#08104d]">
+          Article not found
+        </h2>
+
         <Link
           to="/blog"
-          className="text-blue-600 font-bold text-[13px] hover:underline flex items-center gap-2 tracking-widest"
+          className="inline-flex items-center gap-2 text-[13px]  uppercase tracking-[0.15em] text-blue-600"
         >
-          <ArrowLeft size={16} /> Back to journal
+          <ArrowLeft size={16} />
+          Back to articles
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="bg-white min-h-screen pt-32 pb-24 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-[380px] h-[380px] bg-blue-100/60 blur-[120px] rounded-full" />
-      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-blue-50 blur-[100px] rounded-full" />
-
-      {/* Success Toast */}
+    <div className="relative min-h-screen overflow-hidden bg-white pb-24 pt-32 font-['Poppins']">
+      
+      {/* Toast */}
       <div
-        className={`fixed bottom-8 right-8 z-[100] transition-all duration-500 transform ${
-          copied ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0 pointer-events-none'
+        className={`fixed bottom-6 right-6 z-[100] transition-all duration-500 ${
+          copied
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-12 opacity-0"
         }`}
       >
-        <div className="bg-gray-950 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-4">
-          <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white">
+        <div className="flex items-center gap-3 bg-white px-5 py-4 shadow-[0_18px_45px_rgba(15,23,42,0.12)]">
+          <span className="flex h-10 w-10 items-center justify-center bg-blue-600 text-white">
             <CheckCircle2 size={18} />
-          </div>
-          <div className="flex flex-col">
-            <span className="text-xs font-bold">Link copied</span>
-            <span className="text-[10px] text-gray-400">Ready to share</span>
+          </span>
+
+          <div>
+            <p className="text-[14px] font-semibold text-[#08104d]">
+              Link copied
+            </p>
+
+            <p className="text-[12px] text-[#64748b]">
+              Ready to share
+            </p>
           </div>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-6 lg:px-8 relative z-10">
-        {/* Header */}
-        <div className="mb-12">
-          <Link
-            to="/blog"
-            className="inline-flex items-center gap-2 text-[11px] font-bold text-gray-400 hover:text-blue-600 transition-colors tracking-widest mb-12 group"
-          >
-            <ChevronLeft size={14} className="group-hover:-translate-x-0.5 transition-transform" />
-            Back to journal
-          </Link>
+      <div className="relative z-10 mx-auto max-w-[1150px] px-6">
+        {/* Back */}
+        <Link
+          to="/blog"
+          className="mb-10 inline-flex items-center gap-2 text-[13px]  uppercase tracking-[0.12em] text-blue-600 transition hover:gap-3"
+        >
+          <ChevronLeft size={16} />
+          Back to Articles
+        </Link>
 
-          <div className="flex items-center gap-4 mb-8">
-            <span className="text-gray-400 text-[10px] font-bold tracking-widest flex items-center gap-2">
-              <Clock size={12} className="text-blue-600" /> {post.readTime} read
+        {/* Header Card */}
+        <div className="border border-[#e8eefb] bg-white p-8 shadow-[0_18px_50px_rgba(15,23,42,0.05)] md:p-12">
+          <div className="mb-5 inline-flex items-center gap-2 bg-blue-50 px-5 py-2 text-[13px]  uppercase tracking-wide text-blue-600">
+            <BookOpen size={16} />
+            Driver Learning Article
+          </div>
+
+          <div className="mb-7 flex flex-wrap items-center gap-5 text-[13px] font-semibold text-[#64748b]">
+            <span className="flex items-center gap-2">
+              <Calendar size={15} className="text-blue-600" />
+              {post.date}
+            </span>
+
+            <span className="flex items-center gap-2">
+              <Clock size={15} className="text-blue-600" />
+              {post.readTime}
             </span>
           </div>
 
-          <h1 className="text-3xl md:text-5xl font-black text-gray-950  leading-[1.1] mb-12">
+          <h1 className="max-w-[1000px] text-[38px]  leading-[1.1] tracking-[-1px] text-[#08104d] md:text-[40px]">
             {post.title}
           </h1>
 
-          <div className="flex flex-wrap items-center justify-between gap-8 border-y border-gray-100 py-8">
+          <p className="mt-7 max-w-[760px] text-[17px] leading-8 text-[#5b6785]">
+            {post.excerpt}
+          </p>
+
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-5 border-t border-[#eef3fb] pt-7">
             <div className="flex items-center gap-4">
-              <div className="w-11 h-11 rounded-full bg-gray-100 overflow-hidden border-2 border-white shadow-sm">
-                <img
-                  loading="lazy"
-                  src={`https://i.pravatar.cc/150?u=${post.author.split(' ')[0]}`}
-                  alt={post.author}
-                  className="w-full h-full object-cover grayscale"
-                />
+              <div className="flex h-12 w-12 items-center justify-center bg-blue-50 text-[15px]  text-blue-600">
+                {post.author?.charAt(0)}
               </div>
+
               <div>
-                <p className="text-[13px] font-bold text-gray-950 mb-0.5">{post.author}</p>
-                <p className="text-[11px] font-medium text-gray-400 flex items-center gap-2 tracking-wider">
-                  <Calendar size={10} className="text-blue-600" /> {post.date}
+                <p className="text-[15px]  text-[#08104d]">
+                  {post.author}
+                </p>
+
+                <p className="text-[13px] text-[#64748b]">
+                  Educational Content Writer
                 </p>
               </div>
             </div>
 
             <button
               onClick={handleShare}
-              className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-all cursor-pointer border border-transparent hover:border-blue-100"
+              className="flex h-12 w-12 items-center justify-center border border-[#dce3ee] bg-white text-[#64748b] transition hover:border-blue-600 hover:text-blue-600"
             >
               <Share2 size={18} />
             </button>
@@ -103,91 +138,98 @@ const BlogDetail = () => {
         </div>
 
         {/* Hero Image */}
-        <div className="mb-16">
-          <div className="rounded-[32px] overflow-hidden bg-gray-100 shadow-xl border border-gray-100 max-w-3xl mx-auto">
-            <img
-              loading="lazy"
-              src={post.image}
-              alt={post.title}
-              className="w-full h-auto aspect-video object-cover"
-            />
-          </div>
+        <div className="mt-10 overflow-hidden border border-[#e8eefb] bg-[#f8fbff] p-4 shadow-[0_18px_50px_rgba(15,23,42,0.05)]">
+          <img
+            loading="lazy"
+            src={post.image}
+            alt={post.title}
+            className="h-auto w-full object-cover"
+          />
         </div>
 
         {/* Content */}
-        <div className="max-w-3xl mx-auto">
+        <div className="mx-auto mt-16 max-w-[900px]">
           <div
-            className="prose prose-lg max-w-none text-gray-600 leading-relaxed font-medium blog-content"
+            className="blog-content prose prose-lg max-w-none"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
 
           {/* Footer CTA */}
-          <div className="mt-20 pt-16 border-t border-gray-100 text-center">
-            <div className="bg-gray-50 rounded-[40px] p-10 md:p-16 relative overflow-hidden border border-gray-100">
-              <div className="relative z-10">
-                <div className="w-14 h-14 rounded-2xl bg-white shadow-xl flex items-center justify-center text-blue-600 mx-auto mb-8">
-                  <Sparkles size={28} />
-                </div>
-
-                <h2 className="text-2xl md:text-3xl font-black text-gray-950 mb-6 ">
-                  Did this article help you?
-                </h2>
-
-                <p className="text-gray-500 mb-10 max-w-md mx-auto text-sm md:text-base font-medium">
-                  Read more helpful tips and guides about keeping your home appliances in perfect condition.
-                </p>
-
-                <Link
-                  to="/blog"
-                  className="inline-flex items-center gap-2 px-10 py-5 bg-gray-950 text-white rounded-xl font-bold text-[13px] hover:bg-blue-600 transition-all shadow-xl active:scale-95 group"
-                >
-                  <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
-                  Back to all posts
-                </Link>
-              </div>
-
-              <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600/5 blur-[80px] -mr-32 -mt-32" />
+          <div className="mt-20 border border-[#e8eefb] bg-[#f8fbff] p-10 text-center shadow-[0_18px_50px_rgba(15,23,42,0.05)] md:p-14">
+            <div className="mx-auto flex h-[74px] w-[74px] items-center justify-center bg-blue-600 text-white">
+              <BookOpen size={34} />
             </div>
+
+            <h2 className="mt-8 text-[32px]  leading-tight text-[#08104d] md:text-[35px]">
+              Continue Learning About Software Drivers
+            </h2>
+
+            <p className="mx-auto mt-5 max-w-[620px] text-[16px] leading-8 text-[#5b6785]">
+              Explore more beginner-friendly educational articles about device
+              communication and software driver basics.
+            </p>
+
+            <Link
+              to="/blog"
+              className="mt-9 inline-flex h-[56px] items-center gap-3 bg-blue-600 px-9 text-[14px]  uppercase text-white transition hover:bg-blue-700"
+            >
+              Read More Articles
+              <ArrowRight size={17} />
+            </Link>
           </div>
         </div>
       </div>
 
-      {/* Blog Content Styling */}
+      {/* BLOG CONTENT STYLING */}
       <style
         dangerouslySetInnerHTML={{
           __html: `
             .blog-content h2 {
-              font-size: 1.5rem;
-              font-weight: 800;
-              color: #111827;
-              margin-top: 4rem;
+              font-size: 2rem;
+              line-height: 1.2;
+              font-weight: 700;
+              color: #08104d;
+              margin-top: 3.5rem;
               margin-bottom: 1.5rem;
-              letter-spacing: -0.025em;
             }
+
             .blog-content p {
+              font-size: 1rem;
+              line-height: 2;
+              color: #5b6785;
               margin-bottom: 1.5rem;
-              line-height: 1.8;
-              font-size: 1.05rem;
             }
+
             .blog-content ul {
+              margin-top: 1.5rem;
               margin-bottom: 2rem;
-              list-style-type: none;
+              padding-left: 0;
+              list-style: none;
             }
+
             .blog-content li {
-              margin-bottom: 0.75rem;
-              padding-left: 1.5rem;
               position: relative;
-              font-size: 1.05rem;
+              padding-left: 1.6rem;
+              margin-bottom: 1rem;
+              font-size: 1rem;
+              line-height: 1.9;
+              color: #5b6785;
             }
+
             .blog-content li::before {
               content: "";
-              width: 6px;
-              height: 6px;
-              background-color: #2563eb;
-              border-radius: 9999px;
               position: absolute;
               left: 0;
-              top: 0.75rem;
+              top: 0.8rem;
+              width: 7px;
+              height: 7px;
+              border-radius: 999px;
+              background: #2563eb;
+            }
+
+            .blog-content strong {
+              color: #08104d;
+              font-weight: 700;
             }
           `,
         }}
